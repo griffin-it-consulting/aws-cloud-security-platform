@@ -2,7 +2,7 @@
 
 # AWS Cloud Security & CSPM Platform
 
-**Detect. Protect. Govern. Remediate.**
+**Prioritize findings and show which missing facts could change the decision.**
 
 Engineering edition 1.0.0 · Architecture V3 · Series 05/07 · [Español](README.es.md)
 
@@ -25,6 +25,16 @@ For cloud security teams, platform owners and consultants evaluating an inspecta
 The buyer retains control of accounts, data, security service activation and costs. This engineering edition supports local evaluation and implementation planning; live security operations require additional integration and acceptance.
 
 **First evaluation scenario:** follow one synthetic finding from normalization through a response proposal and evidence export. Agree which evidence supports its priority and who reviews the action. [Pilot scope and deliverables](COMMERCIAL-BRIEF.md)
+
+### How much of the risk score comes from missing context?
+
+With only HIGH severity known, the default model gives a range of 30–90 and prioritizes at 90. The CSV and HTML exports list the missing factors so a reviewer can verify exposure, criticality and data sensitivity before acting.
+
+**Run locally** · Python 3.10+ with [requirements.lock](requirements.lock) · [Implementation](security_platform/engine.py) · [Tests](tests/test_security.py)
+
+```sh
+python -m pytest -q tests/test_security.py -k "export_explains or complete_context"
+```
 
 ## Architecture
 

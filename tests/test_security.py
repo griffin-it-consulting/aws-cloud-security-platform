@@ -248,3 +248,29 @@ def test_sqs_partial_batch_failures(monkeypatch, engine, event):
     monkeypatch.setattr(lambda_handlers, "engine", lambda: engine)
     result = lambda_handlers.processor({"Records": [{"messageId": "good", "body": json.dumps(event)}, {"messageId": "bad", "body": "invalid"}]}, None)
     assert result == {"batchItemFailures": [{"itemIdentifier": "bad"}]}
+
+
+def test_export_explains_unknown_context(engine, event):
+    import csv
+    import io
+
+    engine.ingest(event)
+    scope = ("000000000000", "us-east-1")
+    report = engine.export(*scope, "html")
+    rows = list(csv.DictReader(io.StringIO(engine.export(*scope, "csv"))))
+    assert len(rows) == 9
+    for row in rows:
+        assert float(row["risk_minimum"]) < float(row["risk_maximum"])
+        assert row["risk"] == row["risk_maximum"]
+        assert row["unknown_factors"] == "criticality, exposure, sensitivity"
+        assert row["unknown_factors"] in report
+        assert f'{row["risk_minimum"]} to {row["risk_maximum"]}' in report
+
+
+def test_complete_context_has_no_unknown_factors():
+    from security_platform.engine import unknown_factors
+
+    context = {name: {"value": 0, "provenance": "verified"} for name in ("criticality", "exposure", "sensitivity")}
+    score = risk({"severity": "HIGH"}, context)
+    assert unknown_factors(score) == ""
+    assert score["minimum"] == score["maximum"]

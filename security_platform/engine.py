@@ -90,12 +90,30 @@ class FindingEngine:
         if format == "csv":
             out = io.StringIO(newline="")
             writer = csv.writer(out)
-            writer.writerow(["finding_id", "account_id", "region", "severity", "title", "risk", "data_source"])
+            writer.writerow(["finding_id", "account_id", "region", "severity", "title", "risk", "data_source",
+                             "risk_minimum", "risk_maximum", "unknown_factors"])
             for row in rows:
-                values = [row["finding_id"], account, region, row["severity"], row["title"], row["risk"]["score"], self.dataset]
+                score = row["risk"]
+                values = [row["finding_id"], account, region, row["severity"], row["title"], score["score"],
+                          self.dataset, score["minimum"], score["maximum"], unknown_factors(score)]
                 writer.writerow(["'" + v if isinstance(v, str) and v.startswith(("=", "+", "-", "@", "\t", "\r")) else v for v in values])
             return out.getvalue()
         if format != "html":
             raise ValidationError("Supported exports are json, csv and html")
-        body = "".join(f"<tr><td>{html.escape(row['severity'])}</td><td>{html.escape(row['title'])}</td><td>{row['risk']['score']}</td></tr>" for row in rows)
-        return f"<!doctype html><html lang='en'><meta charset='utf-8'><title>Security report</title><h1>Security findings</h1><p>Data source — {html.escape(self.dataset)}</p><table><tr><th>Severity</th><th>Finding</th><th>Risk</th></tr>{body}</table></html>"
+        body = []
+        for row in rows:
+            score = row["risk"]
+            cells = (row["severity"], row["title"], score["score"],
+                     f'{score["minimum"]} to {score["maximum"]}', unknown_factors(score) or "None")
+            body.append("<tr>" + "".join(f"<td>{html.escape(str(cell))}</td>" for cell in cells) + "</tr>")
+        return (
+            "<!doctype html><html lang='en'><meta charset='utf-8'><title>Security report</title>"
+            f"<h1>Security findings</h1><p>Data source — {html.escape(self.dataset)}</p>"
+            "<p>Priority uses the upper bound when context is missing. Verify unknown factors before acting.</p>"
+            "<table><thead><tr><th>Severity</th><th>Finding</th><th>Risk</th><th>Range</th>"
+            "<th>Unknown factors</th></tr></thead><tbody>" + "".join(body) + "</tbody></table></html>"
+        )
+
+
+def unknown_factors(score):
+    return ", ".join(sorted(key for key, factor in score["factors"].items() if factor["provenance"] == "unknown"))

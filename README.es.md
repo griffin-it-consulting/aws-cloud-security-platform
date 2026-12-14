@@ -2,7 +2,7 @@
 
 # AWS Cloud Security & CSPM Platform
 
-**Detect. Protect. Govern. Remediate.**
+**Prioriza hallazgos e identifica qué datos faltantes podrían cambiar la decisión.**
 
 Edición de ingeniería 1.0.0 · Arquitectura V3 · Serie 05/07 · [English](README.md)
 
@@ -25,6 +25,16 @@ Para equipos de seguridad cloud, responsables de plataforma y consultores que ev
 El comprador conserva cuentas, datos, activación de servicios y costos. La edición permite evaluación local y planificación; la operación real necesita integración y aceptación adicionales.
 
 **Primer escenario de evaluación:** seguir un hallazgo sintético desde su normalización hasta una propuesta de respuesta y su exportación. Acordar qué evidencia permite priorizarlo y quién debe revisar la acción. [Alcance y entregables del piloto](COMMERCIAL-BRIEF.es.md)
+
+### ¿Cuánto influye la falta de contexto en el riesgo?
+
+Con severidad HIGH y sin más contexto, el modelo predeterminado calcula un rango de 30 a 90 y prioriza con 90. Los informes CSV y HTML identifican los factores desconocidos para revisar exposición, criticidad y sensibilidad de los datos antes de actuar.
+
+**Prueba local** · Python 3.10+ con [requirements.lock](requirements.lock) · [Código](security_platform/engine.py) · [Pruebas](tests/test_security.py)
+
+```sh
+python -m pytest -q tests/test_security.py -k "export_explains or complete_context"
+```
 
 ## Arquitectura
 
