@@ -37,4 +37,4 @@ The buyer owns accounts, credentials, activation of AWS services and their costs
 
 [Discuss the scope with Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and describe the finding source, decision you need to improve and intended response owner. Keep credentials and operational findings out of public channels.
 
-[Compare portfolio solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Compare portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)

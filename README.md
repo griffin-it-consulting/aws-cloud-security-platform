@@ -1,4 +1,4 @@
-![AWS Cloud Security & CSPM](assets/banner.svg)
+![AWS Cloud Security & CSPM](assets/banner.png)
 
 # AWS Cloud Security & CSPM Platform
 
@@ -127,17 +127,17 @@ The engineering edition includes the Python findings engine, React dashboard, si
 
 **Evaluation path:** run the synthetic local workflow → review findings and coverage semantics → map account ownership and existing services → agree integration and acceptance milestones.
 
-[Download the engineering candidate](https://github.com/emanuelgm1998-byte/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Delivery status](IMPLEMENTATION-STATUS.md) · [License terms](LICENSE)
+[Download the engineering candidate](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Delivery status](IMPLEMENTATION-STATUS.md) · [License terms](LICENSE)
 
 The archive includes a per-file SHA-256 manifest and outer checksum. Release assets are versioned snapshots. Public source availability grants no general use or redistribution license; commercial rights require a separate agreement.
 
 To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
 
-[Compare the other portfolio solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Compare the other portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" alt="AWS Certified Developer – Associate"></a>
 <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" alt="CompTIA Security+ ce"></a>

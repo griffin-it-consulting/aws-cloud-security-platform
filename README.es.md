@@ -1,4 +1,4 @@
-![AWS Cloud Security & CSPM Platform](assets/banner.svg)
+![AWS Cloud Security & CSPM Platform](assets/banner.png)
 
 # AWS Cloud Security & CSPM Platform
 
@@ -129,17 +129,17 @@ La edición reúne motor, dashboard, infraestructura, perfiles, fixtures, prueba
 
 **Ruta de evaluación:** ejecutar el flujo sintético → revisar semántica de riesgo y cobertura → mapear cuentas y servicios existentes → acordar integración y aceptación.
 
-[Descargar candidato de ingeniería](https://github.com/emanuelgm1998-byte/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Licencia](LICENSE)
+[Descargar candidato de ingeniería](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Licencia](LICENSE)
 
 El archivo incluye manifiesto SHA-256 y checksum externo. Cada release conserva su versión fija. El acceso público al código no concede licencia general de uso o redistribución; los derechos comerciales se acuerdan por separado.
 
 Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
 
-[Comparar con las otras soluciones del portafolio](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+[Comparar con las otras soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 Selecciona una insignia para verificar la credencial en Credly.
 

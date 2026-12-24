@@ -37,4 +37,4 @@ El comprador conserva cuentas, credenciales, activación de servicios AWS y sus 
 
 [Conversar con Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) indicando fuente de hallazgos, decisión que necesitas mejorar y responsable de respuesta. Mantener credenciales y hallazgos operativos fuera de canales públicos.
 
-[Comparar soluciones del portafolio](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+[Comparar soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
