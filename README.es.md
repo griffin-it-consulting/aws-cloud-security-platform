@@ -1,16 +1,22 @@
-![AWS Cloud Security & CSPM Platform](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS Cloud Security & CSPM Platform
 
 **Prioriza hallazgos e identifica qué datos faltantes podrían cambiar la decisión.**
 
-Edición de ingeniería 1.0.0 · Arquitectura V3 · Serie 05/07 · [English](README.md)
+[![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
+
+Serie de arquitectura AWS 05/07 &nbsp;·&nbsp; Edición de ingeniería 1.0.0 &nbsp;·&nbsp; Arquitectura V3 &nbsp;·&nbsp; [English](README.md)
+
+[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Vista local](#dashboard-propio--vista-previa-local) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+
+</div>
 
 Plataforma de seguridad AWS con Terraform modular, motor Python de hallazgos y dashboard React independiente. Permite normalizar hallazgos, revisar riesgo, medir cobertura y evaluar propuestas de remediación en un entorno local reproducible.
 
 **Estado de entrega:** código ejecutable y sandbox local con datos sintéticos. Terraform se validó con proveedores simulados; AWS real permanece sin verificar. La CLI bloquea evaluación cloud, plan y despliegue. [Estado de implementación](IMPLEMENTATION-STATUS.md)
-
-[Arquitectura](#arquitectura) · [Vista local](#dashboard-propio--vista-previa-local) · [Inicio rápido](#inicio-rápido) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
 ## Valor para el negocio
 
@@ -99,6 +105,8 @@ Abre `http://127.0.0.1:8787` y detén el servidor con Ctrl+C. La base sintética
 
 ## Seguridad y validación
 
+**En cada cambio:** GitHub Actions ejecuta 40 pruebas Python, Ruff, la compilación del dashboard y planes simulados de seis raíces Terraform. [Ver los resultados](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
+
 Lectura y procesamiento Lambda usan roles separados. La API exige tokens Cognito y pertenencia a un grupo de seguridad permitido. Los grupos autorizados comparten el alcance de cuentas configurado: la aplicación de operadores no implementa aislamiento SaaS por tenant. La identidad local no demuestra separación de funciones organizacional.
 
 Pasaron **38 pruebas Python**, Ruff, TypeScript/Vite, el recorrido local del navegador y planes simulados de **seis raíces Terraform**. Checkov no completó su ejecución por un fallo del lanzador. Trivy, Gitleaks, TFLint y OPA no fueron validados. AWS real, Cognito e instalación Linux nativa siguen pendientes.
@@ -139,9 +147,12 @@ Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linke
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Selecciona una insignia para verificar la credencial en Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+← [04 Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [06 Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md) →
+
+</div>
