@@ -49,6 +49,11 @@ jobs:
         with:
           terraform_version: "1.17.1"
           terraform_wrapper: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
       - run: python -m pip install -r requirements.lock
+      - name: Build the Lambda package that the plans reference
+        run: python -m security_platform build
       - name: Mock plans for the six Terraform roots
         run: python -c "from security_platform.tooling import terraform_checks; terraform_checks()"
