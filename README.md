@@ -18,6 +18,36 @@ An inspectable AWS security platform with modular Terraform, a Python findings e
 
 This engineering release includes working source code and a synthetic local sandbox. Terraform has been validated with mocked providers; deployment and live AWS integration remain unverified. The CLI deliberately blocks cloud assessment, plan and deployment. [Delivery status](IMPLEMENTATION-STATUS.md)
 
+![Independent platform dashboard running locally with synthetic example findings — not the AWS Management Console](assets/dashboard.png)
+
+<div align="center"><sub>Local preview with synthetic data. The project's own interface, not the AWS Management Console.</sub></div>
+
+## Quick start
+
+Use Python 3.10+, Node.js and npm from the repository root. Build and installation download public dependencies; no AWS credentials are needed.
+
+**PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -m security_platform validate
+.\.venv\Scripts\python.exe -m security_platform build
+.\.venv\Scripts\python.exe -m security_platform local
+```
+
+**Bash**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m security_platform validate
+.venv/bin/python -m security_platform build
+.venv/bin/python -m security_platform local
+```
+
+Open `http://127.0.0.1:8787`. Stop with Ctrl+C. The persistent synthetic database lives in `.local/security.db`. [CLI and verification](QUICKSTART.md)
+
 ## Business value
 
 For cloud security teams, platform owners and consultants evaluating an inspectable security operations foundation. The local workflow connects findings, business context, control coverage and proposed response without requiring an AWS account.
@@ -61,8 +91,6 @@ Six independently configured stacks separate bootstrap, foundation, governance, 
 
 ## Platform dashboard — local preview
 
-![Independent platform dashboard running locally with synthetic example findings — not the AWS Management Console](assets/dashboard.png)
-
 **This is the project’s own React dashboard, not the AWS Management Console or an official AWS product interface.** The screenshot shows a local preview with synthetic example findings. This independent project is not affiliated with or endorsed by AWS.
 
 The local dashboard supports findings, posture, proposal creation and reports. The cloud dashboard source implements authenticated findings reads and current-page export. Cloud posture inventory, cloud remediation and automatic report archival remain integration work. Synthetic fixtures are visibly labeled and excluded from the Lambda package.
@@ -77,33 +105,18 @@ The local dashboard supports findings, posture, proposal creation and reports. T
 
 All examples start in Development Mode. Macie is opt-in. Existing and external services require references and are not created by these modules. Organization enrollment and delegation are buyer prerequisites; the platform does not automatically change Organizations policies. Profiles are configuration presets, not evidence of deployed coverage.
 
-## Quick start
+## Security and assurance
 
-Use Python 3.10+, Node.js and npm from the repository root. Build and installation download public dependencies; no AWS credentials are needed.
+**On every change:** GitHub Actions runs 40 Python tests, Ruff, the dashboard build and mock plans for six Terraform roots. [See the results](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
-**PowerShell**
+Read and processor Lambdas have separate roles. The API requires Cognito access tokens and an allowed security group. All authorized security groups currently share the configured fleet scope; this is an operator console, not a tenant-isolated SaaS service. Local identity is a development convenience and does not establish real separation of duties.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock
-.\.venv\Scripts\python.exe -m security_platform validate
-.\.venv\Scripts\python.exe -m security_platform build
-.\.venv\Scripts\python.exe -m security_platform local
-```
-
-**Bash**
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m security_platform validate
-.venv/bin/python -m security_platform build
-.venv/bin/python -m security_platform local
-```
-
-Open `http://127.0.0.1:8787`. Stop with Ctrl+C. The persistent synthetic database lives in `.local/security.db`. [CLI and verification](QUICKSTART.md)
+The recorded local run passed **38 Python tests**, Ruff, TypeScript/Vite compilation, a local browser workflow and mock plans across **six Terraform roots**. Checkov did not complete because its launcher failed; Trivy, Gitleaks, TFLint and OPA were not validated. Live AWS and Cognito integration remain untested. These checks do not establish deployment readiness, regulatory certification or parity with a commercial CNAPP. [Security](SECURITY.md) · [Validation](VALIDATION.md) · [Costs](COST-ESTIMATION.md)
 
 ## Repository map
+
+<details>
+<summary><b>Show the folders</b></summary>
 
 | Path | Purpose |
 | --- | --- |
@@ -114,15 +127,18 @@ Open `http://127.0.0.1:8787`. Stop with Ctrl+C. The persistent synthetic databas
 | [tests](tests/) / [examples](examples/) | Behavioral tests and synthetic evidence |
 | [docs](docs/) | Architecture, operations and integration boundaries |
 
-## Security and assurance
-
-**On every change:** GitHub Actions runs 40 Python tests, Ruff, the dashboard build and mock plans for six Terraform roots. [See the results](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
-
-Read and processor Lambdas have separate roles. The API requires Cognito access tokens and an allowed security group. All authorized security groups currently share the configured fleet scope; this is an operator console, not a tenant-isolated SaaS service. Local identity is a development convenience and does not establish real separation of duties.
-
-The recorded local run passed **38 Python tests**, Ruff, TypeScript/Vite compilation, a local browser workflow and mock plans across **six Terraform roots**. Checkov did not complete because its launcher failed; Trivy, Gitleaks, TFLint and OPA were not validated. Live AWS and Cognito integration remain untested. These checks do not establish deployment readiness, regulatory certification or parity with a commercial CNAPP. [Security](SECURITY.md) · [Validation](VALIDATION.md) · [Costs](COST-ESTIMATION.md)
+</details>
 
 ## Delivery and commercial enquiries
+
+[Download the engineering candidate](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Delivery status](IMPLEMENTATION-STATUS.md) · [License terms](LICENSE)
+
+To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+
+[Compare the other portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+
+<details>
+<summary><b>What is included and what remains to be agreed</b></summary>
 
 The engineering edition includes the Python findings engine, React dashboard, six Terraform roots, profiles, synthetic fixtures, tests and technical documentation.
 
@@ -135,13 +151,9 @@ The engineering edition includes the Python findings engine, React dashboard, si
 
 **Evaluation path:** run the synthetic local workflow → review findings and coverage semantics → map account ownership and existing services → agree integration and acceptance milestones.
 
-[Download the engineering candidate](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Delivery status](IMPLEMENTATION-STATUS.md) · [License terms](LICENSE)
-
 The archive includes a per-file SHA-256 manifest and outer checksum. Release assets are versioned snapshots. Public source availability grants no general use or redistribution license; commercial rights require a separate agreement.
 
-To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
-
-[Compare the other portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+</details>
 
 ## Author and credentials
 

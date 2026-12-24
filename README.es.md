@@ -18,6 +18,36 @@ Plataforma de seguridad AWS con Terraform modular, motor Python de hallazgos y d
 
 **Estado de entrega:** código ejecutable y sandbox local con datos sintéticos. Terraform se validó con proveedores simulados; AWS real permanece sin verificar. La CLI bloquea evaluación cloud, plan y despliegue. [Estado de implementación](IMPLEMENTATION-STATUS.md)
 
+![Dashboard independiente ejecutado localmente con hallazgos sintéticos; no es la consola de AWS](assets/dashboard.png)
+
+<div align="center"><sub>Vista local con datos sintéticos. Interfaz propia del proyecto, no la consola de AWS.</sub></div>
+
+## Inicio rápido
+
+Requiere Python 3.10+, Node.js y npm. La instalación descarga dependencias públicas; no necesita credenciales AWS.
+
+**PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -m security_platform validate
+.\.venv\Scripts\python.exe -m security_platform build
+.\.venv\Scripts\python.exe -m security_platform local
+```
+
+**Bash**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m security_platform validate
+.venv/bin/python -m security_platform build
+.venv/bin/python -m security_platform local
+```
+
+Abre `http://127.0.0.1:8787` y detén el servidor con Ctrl+C. La base sintética persistente queda en `.local/security.db`. [CLI y verificación](QUICKSTART.md)
+
 ## Valor para el negocio
 
 Para equipos de seguridad cloud, responsables de plataforma y consultores que evalúan una base de operaciones cuyo código y reglas pueden inspeccionar.
@@ -61,8 +91,6 @@ Seis stacks separan bootstrap, foundation, governance, detection, automation y r
 
 ## Dashboard propio — vista previa local
 
-![Dashboard independiente ejecutado localmente con hallazgos sintéticos; no es la consola de AWS](assets/dashboard.png)
-
 **Esta es la interfaz React del proyecto, no la AWS Management Console ni una interfaz oficial de AWS.** La captura muestra datos sintéticos locales. El proyecto es independiente y no está afiliado ni avalado por AWS.
 
 El dashboard local permite revisar hallazgos, postura, propuestas y reportes. El código del dashboard cloud incluye lectura autenticada de hallazgos y exportación de la página actual. Inventario de postura cloud, remediación real y archivo automático de reportes siguen pendientes. Los fixtures sintéticos están identificados y se excluyen del paquete Lambda.
@@ -77,32 +105,6 @@ El dashboard local permite revisar hallazgos, postura, propuestas y reportes. El
 
 Los ejemplos comienzan en Development Mode. Macie es opcional. Los servicios existentes requieren referencias. Inscripción y delegación en Organizations son prerrequisitos del comprador; la plataforma no cambia sus políticas automáticamente. Los perfiles son presets, no prueba de cobertura desplegada.
 
-## Inicio rápido
-
-Requiere Python 3.10+, Node.js y npm. La instalación descarga dependencias públicas; no necesita credenciales AWS.
-
-**PowerShell**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock
-.\.venv\Scripts\python.exe -m security_platform validate
-.\.venv\Scripts\python.exe -m security_platform build
-.\.venv\Scripts\python.exe -m security_platform local
-```
-
-**Bash**
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m security_platform validate
-.venv/bin/python -m security_platform build
-.venv/bin/python -m security_platform local
-```
-
-Abre `http://127.0.0.1:8787` y detén el servidor con Ctrl+C. La base sintética persistente queda en `.local/security.db`. [CLI y verificación](QUICKSTART.md)
-
 ## Seguridad y validación
 
 **En cada cambio:** GitHub Actions ejecuta 40 pruebas Python, Ruff, la compilación del dashboard y planes simulados de seis raíces Terraform. [Ver los resultados](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
@@ -115,6 +117,9 @@ Pasaron **38 pruebas Python**, Ruff, TypeScript/Vite, el recorrido local del nav
 
 ## Mapa del repositorio
 
+<details>
+<summary><b>Ver las carpetas</b></summary>
+
 | Ruta | Contenido |
 | --- | --- |
 | [security_platform](security_platform/) | Hallazgos, puntuación, persistencia, simulador y CLI |
@@ -124,7 +129,18 @@ Pasaron **38 pruebas Python**, Ruff, TypeScript/Vite, el recorrido local del nav
 | [tests](tests/) / [examples](examples/) | Comportamiento y evidencia sintética |
 | [docs](docs/) | Arquitectura, operación e integración |
 
+</details>
+
 ## Entrega y consultas comerciales
+
+[Descargar candidato de ingeniería](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Licencia](LICENSE)
+
+Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+
+[Comparar con las otras soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+
+<details>
+<summary><b>Qué incluye y qué falta acordar</b></summary>
 
 La edición reúne motor, dashboard, infraestructura, perfiles, fixtures, pruebas y documentación para evaluación técnica.
 
@@ -137,13 +153,9 @@ La edición reúne motor, dashboard, infraestructura, perfiles, fixtures, prueba
 
 **Ruta de evaluación:** ejecutar el flujo sintético → revisar semántica de riesgo y cobertura → mapear cuentas y servicios existentes → acordar integración y aceptación.
 
-[Descargar candidato de ingeniería](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Estado de entrega](IMPLEMENTATION-STATUS.md) · [Licencia](LICENSE)
-
 El archivo incluye manifiesto SHA-256 y checksum externo. Cada release conserva su versión fija. El acceso público al código no concede licencia general de uso o redistribución; los derechos comerciales se acuerdan por separado.
 
-Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
-
-[Comparar con las otras soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+</details>
 
 ## Autor y credenciales
 
