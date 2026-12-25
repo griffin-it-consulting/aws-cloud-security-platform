@@ -123,7 +123,7 @@ El diseño para AWS recoge alertas de Security Hub, las procesa con funciones La
 
 ## Contacto
 
-**Siguiente paso: una revisión de seguridad de tu cuenta de AWS.** Puede empezar con una sola fuente de alertas. El resultado puede ser una lista priorizada de riesgos, con su explicación y un responsable propuesto para cada uno. [Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué herramientas de seguridad usas, cuántas cuentas y regiones tienes y qué decisión quieres mejorar.
+**Siguiente paso: una revisión de seguridad de tu cuenta de AWS.** Puede empezar con una sola fuente de alertas. El resultado puede ser una lista priorizada de riesgos, con su explicación y un responsable propuesto para cada uno. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué herramientas de seguridad usas, cuántas cuentas y regiones tienes y qué decisión quieres mejorar.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 

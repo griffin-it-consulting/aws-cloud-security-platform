@@ -123,7 +123,7 @@ The AWS design collects alerts from Security Hub, processes them with Lambda fun
 
 ## Contact
 
-**Next step: a security review of your AWS account.** It can start with a single source of alerts. The result can be a prioritized list of risks, each with an explanation and a proposed owner. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which security tools you use, how many accounts and Regions you have and which decision you want to improve.
+**Next step: a security review of your AWS account.** It can start with a single source of alerts. The result can be a prioritized list of risks, each with an explanation and a proposed owner. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which security tools you use, how many accounts and Regions you have and which decision you want to improve.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 

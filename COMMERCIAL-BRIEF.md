@@ -1,40 +1,46 @@
-# Cloud Security & CSPM — evaluation brief
+# AWS Cloud Security & CSPM — proposed pilot
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical scope](README.md) · [Recorded validation](VALIDATION.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [See the demonstration](README.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
-## The decision this supports
+For teams that receive AWS security alerts and do not know which ones to handle first.
 
-Can your team explain why a finding needs attention, distinguish assessment coverage from risk, and review a proposed response before execution? This local demonstration gives security teams an inspectable workflow for answering those questions.
+## What the pilot helps you decide
 
-The repository includes a Python findings engine, its own React dashboard, remediation simulation and six Terraform roots. Live AWS integration and scanner completion remain acceptance work. The dashboard is an independent application, not the AWS Management Console.
+**Which alert goes first, why, and who approves the fix?**
 
-## A bounded first pilot
+1. We choose one source of alerts and one account.
+2. We review what each alert includes and what is still unknown.
+3. We order the alerts by risk and explain each score.
+4. We prepare a fix proposal and define who must approve it.
 
-Start with the supplied synthetic findings. Select one finding, inspect its normalized fields and risk context, compare posture with coverage, prepare a response proposal and export the evidence. Local actor identities and remediation are simulated.
+## What you receive
 
-| Review item | Deliverable to inspect | Acceptance question |
-| --- | --- | --- |
-| Finding and ownership | Normalized record with account, Region and resource context | Does the record retain the information the response owner needs? |
-| Priority and coverage | Score explanation, visible uncertainty and coverage denominator | Can the reviewer explain priority without treating missing evidence as a pass? |
-| Proposed response | Bound proposal and simulated approval/execution evidence | Are the target, action, approval and drift checks understandable? |
-| Evidence handover | JSON, CSV or HTML export | Can another reviewer reproduce the decision from the recorded inputs? |
+| Deliverable | It is complete when |
+| --- | --- |
+| Prioritized list | Each alert has an explained score and a proposed owner |
+| List of missing data | Anything not evaluated is listed apart and does not count as passed |
+| Fix proposal | It names the resource, the action, the risk and who approves |
 
-The pilot is an evaluation of the local workflow. Source onboarding, authenticated approvals and real remediation belong in a separately scoped integration phase.
+These are proposed deliverables. Final scope, price and dates are agreed in writing before work starts.
 
-## What to provide for an integration proposal
+## What I need from you
 
-Describe the account and Region scope, existing security-service owners, source formats, control inventory and response responsibilities. Agree data handling, retention and access boundaries before supplying operational findings.
+- Sample alerts without sensitive information.
+- The accounts, Regions and security tools you use.
+- The person who handles the alerts.
 
-A proposal should name the selected source, account boundary, read permissions, expected finding fixtures and recovery procedure. Acceptance must include authorized live-source tests, identity enforcement, scanner results and operational handover; local mock tests cannot establish these outcomes.
+Do not send passwords, access keys or customer data. You keep control of your accounts and authorize every change.
 
-## Commercial scope
+## What is tested and what is not
 
-Architecture review, a bounded pilot, implementation and handover can be scoped independently. The agreement should identify deliverables, exclusions, reviewers, defect handling, licensing and support terms. No production monitoring service, regulatory certification or SLA is included by publishing this source.
+The score, the dashboard and the simulated approval work locally with fictional alerts, and 40 Python tests pass in GitHub Actions. Nothing has been connected to an AWS account or to real alerts. Checkov keeps [40 documented findings](docs/SCAN-FINDINGS.md) in the Terraform code. [Validation record](VALIDATION.md)
 
-The buyer owns accounts, credentials, activation of AWS services and their costs. [Repository license](LICENSE) governs the published material; commercial rights require agreement.
+## What is not included
 
-## Start with one security workflow
+Connecting your accounts, applying real fixes and continuous monitoring. They need their own scope and tests in your environment. The pilot does not replace an audit.
 
-[Discuss the scope with Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and describe the finding source, decision you need to improve and intended response owner. Keep credentials and operational findings out of public channels.
+The pilot does not guarantee savings or compliance with a standard, and it does not include ongoing support or a service-level agreement (SLA). Charges from AWS and other providers belong to the account owner. Commercial use of the code requires a separate agreement.
 
-[Compare portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+## Next step
+
+[Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and include which security tools you use, how many accounts and Regions you have and which decision you want to improve.
