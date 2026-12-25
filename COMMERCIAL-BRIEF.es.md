@@ -4,7 +4,7 @@
 
 ## La decisión que facilita
 
-¿Puede tu equipo explicar por qué un hallazgo necesita atención, distinguir cobertura de evaluación y riesgo, y revisar una respuesta antes de ejecutarla? Esta edición local de ingeniería ofrece un flujo inspeccionable para responder esas preguntas.
+¿Puede tu equipo explicar por qué un hallazgo necesita atención, distinguir cobertura de evaluación y riesgo, y revisar una respuesta antes de ejecutarla? Esta demostración local ofrece un flujo inspeccionable para responder esas preguntas.
 
 El repositorio incluye motor Python de hallazgos, dashboard React propio, simulación de remediación y seis stacks Terraform. La integración real con AWS y la finalización de scanners siguen pendientes de aceptación. El dashboard es una aplicación independiente, no la AWS Management Console.
 

@@ -4,158 +4,134 @@
 
 # AWS Cloud Security & CSPM Platform
 
-**Prioritize findings and show which missing facts could change the decision.**
+**Decide which AWS security alert to handle first, and who approves the fix, with evidence you can review.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
-AWS Architecture Series 05/07 &nbsp;·&nbsp; Engineering edition 1.0.0 &nbsp;·&nbsp; Architecture V3 &nbsp;·&nbsp; [Español](README.es.md)
-
-[Architecture](#architecture) &nbsp;·&nbsp; [Local preview](#platform-dashboard--local-preview) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Commercial enquiries](#delivery-and-commercial-enquiries)
+[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
-An inspectable AWS security platform with modular Terraform, a Python findings engine and an independent React dashboard. Normalize findings, inspect risk context, measure control coverage and review remediation proposals in a reproducible local workspace.
+## The problem
 
-This engineering release includes working source code and a synthetic local sandbox. Terraform has been validated with mocked providers; deployment and live AWS integration remain unverified. The CLI deliberately blocks cloud assessment, plan and deployment. [Delivery status](IMPLEMENTATION-STATUS.md)
+AWS security tools can produce a lot of alerts. Your team has to decide where to start, and needs answers:
 
-![Independent platform dashboard running locally with synthetic example findings — not the AWS Management Console](assets/dashboard.png)
+- Which alert comes first, and why?
+- Which part of the account was reviewed, and what was never assessed?
+- Who approves a fix before it is applied?
+- What evidence is left for an audit?
 
-<div align="center"><sub>Local preview with synthetic data. The project's own interface, not the AWS Management Console.</sub></div>
+A long list of alerts with no priority and no owner does not reduce risk.
 
-## Quick start
+## What this demonstration delivers
 
-Use Python 3.10+, Node.js and npm from the repository root. Build and installation download public dependencies; no AWS credentials are needed.
+It is a worked example, using fictitious alerts, of how to rank, explain and approve security responses before changing anything in AWS.
 
-**PowerShell**
+| Question | What you can look at |
+| --- | --- |
+| What comes first? | A list ranked by risk, with an explanation of each score |
+| What is still unknown? | A visible risk range when there is not enough context |
+| What was assessed? | Coverage and results kept apart: what was not reviewed does not count as passed |
+| Who approves? | Fix proposals with a second reviewer, expiry and change detection (simulated) |
+| What is recorded? | Export to JSON, CSV and HTML |
+
+![Local dashboard with fictitious alerts](assets/dashboard.png)
+
+<div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
+
+## Try it
+
+Everything here runs on your computer. You need Git, Python 3.10 or later, Node.js and npm. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
 
 ```powershell
+git clone https://github.com/griffin-it-consulting/aws-cloud-security-platform.git
+cd aws-cloud-security-platform
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
-.\.venv\Scripts\python.exe -m security_platform validate
 .\.venv\Scripts\python.exe -m security_platform build
 .\.venv\Scripts\python.exe -m security_platform local
 ```
 
-**Bash**
+**Linux (Bash)**
 
 ```bash
+git clone https://github.com/griffin-it-consulting/aws-cloud-security-platform.git
+cd aws-cloud-security-platform
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m security_platform validate
 .venv/bin/python -m security_platform build
 .venv/bin/python -m security_platform local
 ```
 
-Open `http://127.0.0.1:8787`. Stop with Ctrl+C. The persistent synthetic database lives in `.local/security.db`. [CLI and verification](QUICKSTART.md)
+Open `http://127.0.0.1:8787` and stop the dashboard with Ctrl+C.
 
-## Business value
+**What to look at.** A high-severity alert with no other context shows a risk of 30 to 90 and is ranked as 90. The range shows what still has to be found out: whether it is exposed to the Internet, how important the resource is and what data it holds.
 
-For cloud security teams, platform owners and consultants evaluating an inspectable security operations foundation. The local workflow connects findings, business context, control coverage and proposed response without requiring an AWS account.
-
-| Team need | Delivered mechanism | Practical value |
-| --- | --- | --- |
-| Compare findings across sources | Normalized records, account/region scope and bounded queries | Review a consistent findings model and ownership context. |
-| Prioritize with incomplete evidence | Weighted scoring, visible uncertainty and separate coverage metrics | Distinguish risk priority from the completeness of assessment. |
-| Review response before execution | Local proposals, evidence exports and remediation simulation | Evaluate the response workflow before integrating real actions. |
-
-The buyer retains control of accounts, data, security service activation and costs. This engineering edition supports local evaluation and implementation planning; live security operations require additional integration and acceptance.
-
-**First evaluation scenario:** follow one synthetic finding from normalization through a response proposal and evidence export. Agree which evidence supports its priority and who reviews the action. [Pilot scope and deliverables](COMMERCIAL-BRIEF.md)
-
-### How much of the risk score comes from missing context?
-
-With only HIGH severity known, the default model gives a range of 30–90 and prioritizes at 90. The CSV and HTML exports list the missing factors so a reviewer can verify exposure, criticality and data sensitivity before acting.
-
-**Run locally** · Python 3.10+ with [requirements.lock](requirements.lock) · [Implementation](security_platform/engine.py) · [Tests](tests/test_security.py)
-
-```sh
-python -m pytest -q tests/test_security.py -k "export_explains or complete_context"
-```
+[All commands](QUICKSTART.md)
 
 ## Architecture
 
-![Cloud security architecture with a white canvas and clearly separated service responsibilities](architecture/diagrams/high-level.png)
+![Security architecture: detection, processing, storage, API and dashboard](architecture/diagrams/high-level.png)
 
-[Editable architecture diagram](architecture/diagrams/high-level.svg)
+The AWS design collects alerts from Security Hub, processes them with Lambda functions and stores them in DynamoDB. The dashboard reads them through an API that requires sign-in. The local demonstration uses the same engine, with fictitious data and a database on your computer.
 
-Six independently configured stacks separate bootstrap, foundation, governance, detection, automation and reporting. Apply dependency order is **00 → 01 → 02 → 03 → 05 → 04**: automation consumes the reporting stack's table and notification outputs. The browser calls the authenticated API directly. [Architecture and boundaries](docs/ARCHITECTURE.md)
-
-## Capabilities
-
-- **Findings intelligence.** ASFF, an OCSF subset and selected direct service adapters; account and region boundaries; bounded pagination; optimistic writes; stale-event rejection and retry deduplication.
-- **Explainable prioritization.** Weighted severity, exposure, business criticality and sensitivity. Missing context produces a visible score range and conservative priority.
-- **Posture and coverage.** Explicit control inventory, freshness checks and separate coverage denominator. Suppressed failures remain failures.
-- **Controlled response.** Local proposals bind action and resource hashes. Independent approval, expiry, drift detection and ownership routing protect simulated execution.
-- **Infrastructure.** Security Hub CSPM, GuardDuty, Inspector, Access Analyzer, optional Macie, Config, CloudTrail, encrypted storage, queues and monitoring are represented in Terraform.
-- **Evidence.** JSON, CSV and HTML exports, configuration validation, deterministic source packaging and a per-file SHA-256 manifest.
-
-## Platform dashboard — local preview
-
-**This is the project’s own React dashboard, not the AWS Management Console or an official AWS product interface.** The screenshot shows a local preview with synthetic example findings. This independent project is not affiliated with or endorsed by AWS.
-
-The local dashboard supports findings, posture, proposal creation and reports. The cloud dashboard source implements authenticated findings reads and current-page export. Cloud posture inventory, cloud remediation and automatic report archival remain integration work. Synthetic fixtures are visibly labeled and excluded from the Lambda package.
-
-## Profiles and integration
-
-| Profile | Enabled detection configuration | Intended scope |
-| --- | --- | --- |
-| Starter | CSPM and Access Analyzer, with Config and CloudTrail | Initial security baseline |
-| Professional | Starter plus GuardDuty and Inspector | Broader detection |
-| Enterprise | Professional defaults, extensible account and region inputs | Buyer-reviewed governance |
-
-All examples start in Development Mode. Macie is opt-in. Existing and external services require references and are not created by these modules. Organization enrollment and delegation are buyer prerequisites; the platform does not automatically change Organizations policies. Profiles are configuration presets, not evidence of deployed coverage.
-
-## Security and assurance
-
-**On every change:** GitHub Actions runs 40 Python tests, Ruff, the dashboard build and mock plans for six Terraform roots. [See the results](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
-
-Read and processor Lambdas have separate roles. The API requires Cognito access tokens and an allowed security group. All authorized security groups currently share the configured fleet scope; this is an operator console, not a tenant-isolated SaaS service. Local identity is a development convenience and does not establish real separation of duties.
-
-The recorded local run passed **38 Python tests**, Ruff, TypeScript/Vite compilation, a local browser workflow and mock plans across **six Terraform roots**. Checkov did not complete because its launcher failed; Trivy, Gitleaks, TFLint and OPA were not validated. Live AWS and Cognito integration remain untested. These checks do not establish deployment readiness, regulatory certification or parity with a commercial CNAPP. [Security](SECURITY.md) · [Validation](VALIDATION.md) · [Costs](COST-ESTIMATION.md)
-
-## Repository map
+[Architecture and limits](docs/ARCHITECTURE.md) · [Editable diagram](architecture/diagrams/high-level.svg)
 
 <details>
-<summary><b>Show the folders</b></summary>
+<summary><b>Technical details</b></summary>
 
-| Path | Purpose |
+- **Alerts.** ASFF format, a subset of OCSF and selected adapters. Scoped by account and Region, with duplicates removed.
+- **Risk.** Severity, exposure, importance of the resource and data sensitivity.
+- **Infrastructure.** Six Terraform stacks. Order: 00 → 01 → 02 → 03 → 05 → 04, because automation uses the reporting table.
+- **Services.** Security Hub CSPM, GuardDuty, Inspector, Access Analyzer, Config, CloudTrail and optional Macie.
+- **Profiles.** `starter` enables CSPM, Access Analyzer, Config and CloudTrail. `professional` and `enterprise` add GuardDuty and Inspector. They are starting configurations, not proof of coverage.
+
+| Folder | Contents |
 | --- | --- |
-| [terraform](terraform/) | Six stack roots, reusable modules, provider locks and mock tests |
-| [security_platform](security_platform/) | Findings, scoring, persistence, exports, simulator and CLI |
-| [application/frontend](application/frontend/) | React, TypeScript, Vite and Cognito client |
-| [config](config/) / [profiles](profiles/) | Strict schema and selectable input presets |
-| [tests](tests/) / [examples](examples/) | Behavioral tests and synthetic evidence |
-| [docs](docs/) | Architecture, operations and integration boundaries |
+| [security_platform](security_platform/) | Alerts, scoring, storage, simulator and command line |
+| [application/frontend](application/frontend/) | React and TypeScript dashboard |
+| [terraform](terraform/) | Six stacks, modules and simulated tests |
+| [config](config/) / [profiles](profiles/) | Schema and starting configurations |
+| [tests](tests/) / [examples](examples/) | Tests and fictitious data |
 
 </details>
 
-## Delivery and commercial enquiries
+## Scope
 
-[Download the engineering candidate](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering) · [Delivery status](IMPLEMENTATION-STATUS.md) · [License terms](LICENSE)
+**This is a demonstration with fictitious data.** The accounts, alerts and reviewers are examples. They do not come from a client, and this repository reports no client results.
 
-To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+**What was checked.** On [24 December 2026](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51613914336), GitHub Actions passed 40 Python tests, the dashboard build and six Terraform tests with a simulated AWS provider. The same checks run on every change.
 
-[Compare the other portfolio solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+**What is still open.** This demonstration's own code has no security scanner results. Checkov did not complete, and Trivy, Gitleaks, TFLint and OPA were not validated.
 
-<details>
-<summary><b>What is included and what remains to be agreed</b></summary>
+**What has not been deployed or tested in AWS.** This code has never been connected to an AWS account or to real alerts. Cognito sign-in and work across several accounts are also untested. The tool blocks cloud assessment, planning and deployment.
 
-The engineering edition includes the Python findings engine, React dashboard, six Terraform roots, profiles, synthetic fixtures, tests and technical documentation.
+**Other limits**
 
-| Included in this edition | Separate production acceptance |
-| --- | --- |
-| Local findings, scoring, posture and report workflows | Live source integration, coverage inventory and recovery tests |
-| Hash-bound proposals and local remediation simulation | Authenticated approval, real remediation and audit integration |
-| Terraform modules, provider locks and mock validation | Customer IAM, account onboarding and authorized deployment |
-| Dashboard source, operating guides and checksum-based source archive | Scanner completion, licensing and support agreement |
+- Fixes are simulated. It does not modify resources.
+- It does not discover the accounts of an organization or build the cloud control inventory.
+- Authorized groups share the configured accounts. It does not separate clients from each other.
+- The AWS configuration defaults to the CloudFront certificate, with no web application firewall (WAF), and point-in-time database recovery is optional.
+- Installation has not been tested on a Linux computer of our own.
+- It is not a certification or a monitoring service, and does not replace an audit.
 
-**Evaluation path:** run the synthetic local workflow → review findings and coverage semantics → map account ownership and existing services → agree integration and acceptance milestones.
+**Costs and safety.** Running it on your computer creates no AWS charges. Deploying it would create charges in each account and Region, and there is no verified monthly estimate: read the [cost guide](COST-ESTIMATION.md) and the [security notes](SECURITY.md) first. Use only fictitious data or data with nothing sensitive in it.
 
-The archive includes a per-file SHA-256 manifest and outer checksum. Release assets are versioned snapshots. Public source availability grants no general use or redistribution license; commercial rights require a separate agreement.
+[Full validation record](VALIDATION.md)
 
-</details>
+## Contact
 
-## Author and credentials
+**Next step: a security review of your AWS account.** It can start with a single source of alerts. The result can be a prioritized list of risks, each with an explanation and a proposed owner. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which security tools you use, how many accounts and Regions you have and which decision you want to improve.
+
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering)
+
+**License.** All rights reserved. The code is published for inspection. Commercial use and redistribution require an agreement with the owner. [License status](LICENSE)
+
+## Author
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -163,6 +139,6 @@ The archive includes a per-file SHA-256 manifest and outer checksum. Release ass
 
 <div align="center">
 
-← [04 Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform) &nbsp;·&nbsp; [Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series) &nbsp;·&nbsp; [06 Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops) →
+More demonstrations: [Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) &nbsp;·&nbsp; [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
 
 </div>

@@ -4,7 +4,7 @@
 
 ## The decision this supports
 
-Can your team explain why a finding needs attention, distinguish assessment coverage from risk, and review a proposed response before execution? This local engineering edition gives security teams an inspectable workflow for answering those questions.
+Can your team explain why a finding needs attention, distinguish assessment coverage from risk, and review a proposed response before execution? This local demonstration gives security teams an inspectable workflow for answering those questions.
 
 The repository includes a Python findings engine, its own React dashboard, remediation simulation and six Terraform roots. Live AWS integration and scanner completion remain acceptance work. The dashboard is an independent application, not the AWS Management Console.
 

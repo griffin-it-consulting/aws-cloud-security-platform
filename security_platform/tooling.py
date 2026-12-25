@@ -74,7 +74,7 @@ def package():
         if path.name in {"manifest.json", "platform.local.yaml"} or path.name.startswith(".env") or path.suffix in {".db", ".pyc", ".tfstate", ".tfplan"}:
             continue
         files.append((relative.as_posix(), path.read_bytes()))
-    manifest = {"product": "aws-cloud-security-platform", "version": "1.0.0", "architecture": "V3",
+    manifest = {"product": "aws-cloud-security-platform", "version": "1.0.0",
                 "files": {name: hashlib.sha256(data).hexdigest() for name, data in files}}
     manifest_data = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
     (ROOT / "manifest.json").write_bytes(manifest_data)
