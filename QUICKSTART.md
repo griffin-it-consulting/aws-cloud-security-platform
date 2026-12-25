@@ -21,4 +21,4 @@ Terraform 1.10+ is required for mock validation; development used 1.17.1 and AWS
 
 Use `propose RESOURCE ACTION --actor requester`, then `approve ID --actor reviewer --hash HASH`, then `simulate ID --actor reviewer`. Review the proposal JSON before approving. All identities in this local simulator are caller-supplied test identities. External or IaC-managed resources cannot execute through this simulator.
 
-`scan` records available scanner results and returns failure when a scanner is missing or fails. Source packaging excludes credentials, local databases, dependencies, Terraform state and generated build artifacts. Rebuild artifacts after extraction. Linux commands are provided but were not executed natively during this release.
+`scan` records available scanner results and returns failure when a scanner is missing or fails. Source packaging excludes credentials, local databases, dependencies, Terraform state and generated build artifacts. Rebuild artifacts after extraction. GitHub Actions runs the Linux installation commands of the README on every change.

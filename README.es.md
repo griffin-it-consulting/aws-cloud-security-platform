@@ -102,9 +102,15 @@ El diseño para AWS recoge alertas de Security Hub, las procesa con funciones La
 
 **Esto es una demostración con datos ficticios.** Las cuentas, alertas y revisores son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
-**Qué se validó.** El [24 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51613914336), GitHub Actions aprobó 40 pruebas de Python, la compilación del panel y seis pruebas de Terraform con un proveedor AWS simulado. Las mismas comprobaciones se ejecutan en cada cambio.
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó:
 
-**Qué sigue pendiente.** El código de esta demostración no tiene resultados de analizadores de seguridad. Checkov no completó su ejecución, y Trivy, Gitleaks, TFLint y OPA no se validaron.
+- [40 pruebas de Python y seis de Terraform](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51781879050), estas últimas con un proveedor AWS simulado, y la compilación del panel.
+- Las instrucciones de instalación para Linux, hasta comprobar que el panel responde.
+- [El análisis de secretos y de vulnerabilidades](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51781879055) en las dependencias.
+
+Las mismas comprobaciones se ejecutan en cada cambio.
+
+**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 168 comprobaciones aprobadas y [40 fallidas](docs/SCAN-FINDINGS.md), explicadas una por una. La comprobación automática las muestra todas y falla si aparece otra. TFLint y OPA no se han validado.
 
 **Qué no se ha desplegado ni probado en AWS.** Este código nunca se ha conectado a una cuenta de AWS ni a alertas reales. Tampoco se ha probado el inicio de sesión con Cognito ni el trabajo entre varias cuentas. La herramienta bloquea la evaluación, el plan y el despliegue en la nube.
 
@@ -114,7 +120,6 @@ El diseño para AWS recoge alertas de Security Hub, las procesa con funciones La
 - No descubre cuentas de una organización ni construye el inventario de controles en la nube.
 - Los grupos autorizados comparten las cuentas configuradas. No separa clientes entre sí.
 - La configuración de AWS usa por defecto el certificado de CloudFront, sin firewall web (WAF), y la recuperación de la base de datos a un momento anterior es opcional.
-- La instalación no se ha probado en un equipo Linux propio.
 - No es una certificación ni un servicio de monitoreo, y no reemplaza una auditoría.
 
 **Costos y seguridad.** Ejecutarla en tu computador no genera cargos de AWS. Desplegarla sí generaría cargos en cada cuenta y región, y no hay una estimación mensual verificada: lee antes la [guía de costos](COST-ESTIMATION.md) y las [notas de seguridad](SECURITY.md). Usa solo datos ficticios o sin información sensible.

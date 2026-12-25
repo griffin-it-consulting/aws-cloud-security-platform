@@ -102,9 +102,15 @@ The AWS design collects alerts from Security Hub, processes them with Lambda fun
 
 **This is a demonstration with fictitious data.** The accounts, alerts and reviewers are examples. They do not come from a client, and this repository reports no client results.
 
-**What was checked.** On [24 December 2026](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51613914336), GitHub Actions passed 40 Python tests, the dashboard build and six Terraform tests with a simulated AWS provider. The same checks run on every change.
+**What was checked.** On 25 December 2026, GitHub Actions passed:
 
-**What is still open.** This demonstration's own code has no security scanner results. Checkov did not complete, and Trivy, Gitleaks, TFLint and OPA were not validated.
+- [40 Python tests and six Terraform tests](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51781879050), the latter with a simulated AWS provider, and the dashboard build.
+- The Linux installation instructions, up to checking that the dashboard answers.
+- [The scan for secrets and for vulnerabilities](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51781879055) in the dependencies.
+
+The same checks run on every change.
+
+**What is still open.** Checkov, a security scanner for Terraform, records 168 passed checks and [40 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears. TFLint and OPA have not been validated.
 
 **What has not been deployed or tested in AWS.** This code has never been connected to an AWS account or to real alerts. Cognito sign-in and work across several accounts are also untested. The tool blocks cloud assessment, planning and deployment.
 
@@ -114,7 +120,6 @@ The AWS design collects alerts from Security Hub, processes them with Lambda fun
 - It does not discover the accounts of an organization or build the cloud control inventory.
 - Authorized groups share the configured accounts. It does not separate clients from each other.
 - The AWS configuration defaults to the CloudFront certificate, with no web application firewall (WAF), and point-in-time database recovery is optional.
-- Installation has not been tested on a Linux computer of our own.
 - It is not a certification or a monitoring service, and does not replace an audit.
 
 **Costs and safety.** Running it on your computer creates no AWS charges. Deploying it would create charges in each account and Region, and there is no verified monthly estimate: read the [cost guide](COST-ESTIMATION.md) and the [security notes](SECURITY.md) first. Use only fictitious data or data with nothing sensitive in it.
