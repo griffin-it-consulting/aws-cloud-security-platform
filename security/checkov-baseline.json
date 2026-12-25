@@ -53,6 +53,14 @@
           ]
         },
         {
+          "resource": "module.platform.module.archive[0].aws_s3_bucket.this",
+          "check_ids": [
+            "CKV2_AWS_62",
+            "CKV_AWS_144",
+            "CKV_AWS_18"
+          ]
+        },
+        {
           "resource": "module.platform.module.reports.aws_s3_bucket.this",
           "check_ids": [
             "CKV2_AWS_62",

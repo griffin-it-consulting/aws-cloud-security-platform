@@ -27,3 +27,5 @@ The code has never been deployed to AWS. These findings must be fixed or accepte
 Trivy reports two of these same points as HIGH: the missing firewall and the S3-managed key.
 
 Checkov cannot read six Terraform test files (`*.tftest.hcl`). They contain mock tests, not resources, and Terraform runs them separately.
+
+The baseline lists the archive bucket under two names, `archive` and `archive[0]`, because Checkov uses either one depending on the run. It is counted once here.
