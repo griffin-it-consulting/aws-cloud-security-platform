@@ -1,4 +1,4 @@
-# Architecture V3
+# Architecture
 
 ## Stack contracts
 

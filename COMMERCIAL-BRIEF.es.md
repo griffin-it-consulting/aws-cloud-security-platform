@@ -1,40 +1,46 @@
-# Cloud Security & CSPM — ficha de evaluación
+# AWS Cloud Security & CSPM — piloto propuesto
 
-[English](COMMERCIAL-BRIEF.md) · [Alcance técnico](README.es.md) · [Validación registrada](VALIDATION.md)
+[English](COMMERCIAL-BRIEF.md) · [Ver la demostración](README.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
-## La decisión que facilita
+Para equipos que reciben alertas de seguridad de AWS y no saben cuáles atender primero.
 
-¿Puede tu equipo explicar por qué un hallazgo necesita atención, distinguir cobertura de evaluación y riesgo, y revisar una respuesta antes de ejecutarla? Esta edición local de ingeniería ofrece un flujo inspeccionable para responder esas preguntas.
+## Qué decides con el piloto
 
-El repositorio incluye motor Python de hallazgos, dashboard React propio, simulación de remediación y seis stacks Terraform. La integración real con AWS y la finalización de scanners siguen pendientes de aceptación. El dashboard es una aplicación independiente, no la AWS Management Console.
+**¿Qué alerta va primero, por qué, y quién aprueba la corrección?**
 
-## Primer piloto acotado
+1. Elegimos una fuente de alertas y una cuenta.
+2. Revisamos qué datos trae cada alerta y qué falta saber.
+3. Ordenamos las alertas por riesgo, con la explicación de cada puntaje.
+4. Preparamos una propuesta de corrección y quién debe aprobarla.
 
-Comenzar con los hallazgos sintéticos incluidos. Seleccionar uno, revisar sus campos normalizados y contexto de riesgo, comparar postura y cobertura, preparar una respuesta y exportar la evidencia. Las identidades locales y la remediación son simuladas.
+## Qué recibes
 
-| Elemento de revisión | Entregable a inspeccionar | Pregunta de aceptación |
-| --- | --- | --- |
-| Hallazgo y responsable | Registro normalizado con cuenta, región y recurso | ¿Conserva la información necesaria para el responsable de respuesta? |
-| Prioridad y cobertura | Explicación del puntaje, incertidumbre visible y denominador de cobertura | ¿Puede explicarse la prioridad sin interpretar evidencia ausente como un control aprobado? |
-| Respuesta propuesta | Propuesta vinculada y evidencia de aprobación/ejecución simulada | ¿Son claros el objetivo, la acción y los controles de aprobación y cambios de estado? |
-| Transferencia de evidencia | Exportación JSON, CSV o HTML | ¿Puede otro revisor reproducir la decisión a partir de las entradas registradas? |
+| Entregable | Está completo cuando |
+| --- | --- |
+| Lista priorizada | Cada alerta tiene un puntaje explicado y un responsable propuesto |
+| Lista de datos faltantes | Lo que no se evaluó aparece aparte y no cuenta como aprobado |
+| Propuesta de corrección | Indica el recurso, la acción, el riesgo y quién aprueba |
 
-El piloto evalúa el flujo local. La incorporación de fuentes, las aprobaciones autenticadas y la remediación real corresponden a una fase de integración con alcance propio.
+Son entregables propuestos. El alcance final, el precio y los plazos se acuerdan por escrito antes de empezar.
 
-## Información para proponer una integración
+## Qué necesito de ti
 
-Describir cuentas y regiones, responsables de servicios de seguridad existentes, formatos de origen, inventario de controles y responsables de respuesta. Acordar tratamiento de datos, retención y acceso antes de aportar hallazgos operativos.
+- Un ejemplo de alertas sin información sensible.
+- Las cuentas, regiones y herramientas de seguridad que usas.
+- La persona que atiende las alertas.
 
-La propuesta debe identificar la fuente seleccionada, límite de cuenta, permisos de lectura, casos esperados y procedimiento de recuperación. La aceptación debe cubrir pruebas autorizadas con fuentes reales, identidad, resultados de scanners y transferencia operativa; las pruebas locales simuladas no demuestran esos resultados.
+No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el control de tus cuentas y autorizas cada cambio.
 
-## Alcance comercial
+## Qué está probado y qué no
 
-Revisión de arquitectura, piloto, implementación y transferencia pueden acordarse por separado. El contrato debe definir entregables, exclusiones, revisores, tratamiento de defectos, licencia y soporte. Publicar este código no incluye servicio de monitoreo productivo, certificación normativa ni SLA.
+El puntaje, el panel y la aprobación simulada funcionan en local con alertas ficticias, y 40 pruebas de Python pasan en GitHub Actions. No se ha conectado a una cuenta de AWS ni a alertas reales. Checkov mantiene [40 hallazgos documentados](docs/SCAN-FINDINGS.md) en el código Terraform. [Registro de validación](VALIDATION.md)
 
-El comprador conserva cuentas, credenciales, activación de servicios AWS y sus costos. La [licencia del repositorio](LICENSE) rige el material publicado; los derechos comerciales requieren acuerdo.
+## Qué queda fuera
 
-## Comenzar por un flujo de seguridad
+La conexión con tus cuentas, la aplicación de correcciones reales y el monitoreo continuo. Requieren un alcance propio y pruebas en tu entorno. El piloto no reemplaza una auditoría.
 
-[Conversar con Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) indicando fuente de hallazgos, decisión que necesitas mejorar y responsable de respuesta. Mantener credenciales y hallazgos operativos fuera de canales públicos.
+El piloto no garantiza ahorros ni el cumplimiento de una norma, y no incluye soporte continuo ni un acuerdo de nivel de servicio (SLA). Los cargos de AWS y de otros proveedores son del dueño de la cuenta. El uso comercial del código requiere un acuerdo aparte.
 
-[Comparar soluciones del portafolio](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+## Siguiente paso
+
+[Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué herramientas de seguridad usas, cuántas cuentas y regiones tienes y qué decisión quieres mejorar.

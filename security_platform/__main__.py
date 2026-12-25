@@ -102,7 +102,7 @@ def main():
             else:
                 print(json.dumps(tooling.package()))
         elif args.command == "status":
-            print((ROOT / "IMPLEMENTATION-STATUS.md").read_text(encoding="utf-8"))
+            print((ROOT / "VALIDATION.md").read_text(encoding="utf-8"))
         else:
             (ROOT / ".local").mkdir(exist_ok=True)
             repo = SQLiteRepository(ROOT / ".local/security.db")
