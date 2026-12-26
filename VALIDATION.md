@@ -1,5 +1,9 @@
 # Validation evidence
 
+## Local checks — 2026-12-26
+
+After fixing two findings, Checkov 3.2.495 reported 171 passed and 38 failed checks, all [documented](docs/SCAN-FINDINGS.md). The six Terraform mock plans passed on Windows, now with checks for the new key policy. Nothing was applied to an AWS account.
+
 ## Hosted checks — 2026-12-25
 
 On Ubuntu:

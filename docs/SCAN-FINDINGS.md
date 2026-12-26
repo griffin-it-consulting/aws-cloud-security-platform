@@ -1,6 +1,6 @@
 # Static scan findings
 
-Checkov 3.2.495 reports **168 passed and 40 failed checks** on the Terraform code. Nothing is suppressed: every run in GitHub Actions prints the full list. A [baseline](../security/checkov-baseline.json) then rejects any finding that is not in this document.
+Checkov 3.2.495 reports **171 passed and 38 failed checks** on the Terraform code. Nothing is suppressed: every run in GitHub Actions prints the full list. A [baseline](../security/checkov-baseline.json) then rejects any finding that is not in this document.
 
 The code has never been deployed to AWS. These findings must be fixed or accepted by the account owner before it is.
 
@@ -19,9 +19,7 @@ The code has never been deployed to AWS. These findings must be fixed or accepte
 | CKV_AWS_338 | 3 | Logs are kept for less than one year. | Set the retention that your audit requires. |
 | CKV_AWS_144 | 4 | Buckets are not replicated to another Region. | Replication duplicates storage. Decide it with your recovery objectives. |
 | CKV_AWS_18 | 4 | Buckets do not record access logs. | Choose a central log bucket. |
-| CKV2_AWS_61 | 1 | The dashboard bucket has no lifecycle rules. | Agree on how long to keep old versions. |
 | CKV2_AWS_62 | 4 | Buckets do not send event notifications. | Only needed if another system must react to new files. |
-| CKV2_AWS_64 | 1 | The state key relies on the default key policy. | Write a policy that names your administrators. |
 | CKV2_AWS_3, CKV2_AWS_10, CKV2_AWS_48 | 3 | GuardDuty covers one account and Region, CloudTrail does not send to CloudWatch Logs, and Config does not record every resource type. | Decide coverage for each account. More coverage costs more. |
 
 Trivy reports two of these same points as HIGH: the missing firewall and the S3-managed key.
@@ -29,3 +27,12 @@ Trivy reports two of these same points as HIGH: the missing firewall and the S3-
 Checkov cannot read six Terraform test files (`*.tftest.hcl`). They contain mock tests, not resources, and Terraform runs them separately.
 
 The baseline lists the archive bucket under two names, `archive` and `archive[0]`, because Checkov uses either one depending on the run. It is counted once here.
+
+## Fixed on 26 December 2026
+
+Two findings were fixed because the change adds no AWS charge:
+
+- **CKV2_AWS_64:** The state key has an explicit policy. It gives the same access as the AWS default: the account controls the key through IAM.
+- **CKV2_AWS_61:** The dashboard bucket now deletes old versions of its files after 90 days. Current files are kept.
+
+The remaining findings add cost, or need a decision only the account owner can make, such as a domain, the allowed countries or log retention.

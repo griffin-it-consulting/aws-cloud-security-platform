@@ -33,7 +33,7 @@ Do not send passwords, access keys or customer data. You keep control of your ac
 
 ## What is tested and what is not
 
-The score, the dashboard and the simulated approval work locally with fictional alerts, and 40 Python tests pass in GitHub Actions. Nothing has been connected to an AWS account or to real alerts. Checkov keeps [40 documented findings](docs/SCAN-FINDINGS.md) in the Terraform code. [Validation record](VALIDATION.md)
+The score, the dashboard and the simulated approval work locally with fictional alerts, and 40 Python tests pass in GitHub Actions. Nothing has been connected to an AWS account or to real alerts. Checkov keeps [38 documented findings](docs/SCAN-FINDINGS.md) in the Terraform code. [Validation record](VALIDATION.md)
 
 ## What is not included
 

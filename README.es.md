@@ -110,7 +110,7 @@ El diseño para AWS recoge alertas de Security Hub, las procesa con funciones La
 
 Las mismas comprobaciones se ejecutan en cada cambio.
 
-**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 168 comprobaciones aprobadas y [40 fallidas](docs/SCAN-FINDINGS.md), explicadas una por una. La comprobación automática las muestra todas y falla si aparece otra. TFLint y OPA no se han validado.
+**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 171 comprobaciones aprobadas y [38 fallidas](docs/SCAN-FINDINGS.md), explicadas una por una. La comprobación automática las muestra todas y falla si aparece otra. TFLint y OPA no se han validado.
 
 **Qué no se ha desplegado ni probado en AWS.** Este código nunca se ha conectado a una cuenta de AWS ni a alertas reales. Tampoco se ha probado el inicio de sesión con Cognito ni el trabajo entre varias cuentas. La herramienta bloquea la evaluación, el plan y el despliegue en la nube.
 

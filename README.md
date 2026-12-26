@@ -110,7 +110,7 @@ The AWS design collects alerts from Security Hub, processes them with Lambda fun
 
 The same checks run on every change.
 
-**What is still open.** Checkov, a security scanner for Terraform, records 168 passed checks and [40 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears. TFLint and OPA have not been validated.
+**What is still open.** Checkov, a security scanner for Terraform, records 171 passed checks and [38 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears. TFLint and OPA have not been validated.
 
 **What has not been deployed or tested in AWS.** This code has never been connected to an AWS account or to real alerts. Cognito sign-in and work across several accounts are also untested. The tool blocks cloud assessment, planning and deployment.
 
