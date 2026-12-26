@@ -42,3 +42,13 @@ variable "alert_topic_arn" {
   type    = string
   default = null
 }
+
+variable "reserved_concurrency" {
+  type        = number
+  default     = 5
+  description = "Lambda concurrency reserved for this function. Use -1 to reserve none, for example in accounts whose concurrency limit is 10."
+  validation {
+    condition     = var.reserved_concurrency == -1 || var.reserved_concurrency >= 1
+    error_message = "Use -1 to reserve none, or a value of 1 or more. Zero would stop the function."
+  }
+}

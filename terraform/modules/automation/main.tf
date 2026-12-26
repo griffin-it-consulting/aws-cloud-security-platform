@@ -18,14 +18,11 @@ resource "aws_cloudwatch_event_rule" "source" {
   name          = "${var.name}-source"
   event_pattern = jsonencode({ source = var.source_services })
 }
+# EventBridge does not accept a retry policy when the target is another event bus.
 resource "aws_cloudwatch_event_target" "forward" {
   rule     = aws_cloudwatch_event_rule.source.name
   arn      = aws_cloudwatch_event_bus.security.arn
   role_arn = aws_iam_role.forward.arn
-  retry_policy {
-    maximum_event_age_in_seconds = 86400
-    maximum_retry_attempts       = 185
-  }
   dead_letter_config { arn = aws_sqs_queue.delivery_dead.arn }
   depends_on = [aws_sqs_queue_policy.delivery_dead]
 }
@@ -111,7 +108,7 @@ resource "aws_lambda_function" "processor" {
   publish                        = true
   timeout                        = 30
   memory_size                    = 512
-  reserved_concurrent_executions = 5
+  reserved_concurrent_executions = var.reserved_concurrency
   environment {
     variables = { FINDINGS_TABLE = var.table_name, ALLOWED_ACCOUNTS = join(",", var.allowed_accounts), ALLOWED_REGIONS = var.region }
   }
