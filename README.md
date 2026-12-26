@@ -98,6 +98,61 @@ The AWS design collects alerts from Security Hub, processes them with Lambda fun
 
 </details>
 
+## Tested in AWS
+
+On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the six Terraform components with fictitious alerts. It used fictitious data and is not a client project.
+
+| What was tested | Result |
+| --- | --- |
+| Alerts | Nine fictitious alerts sent to the queue, nine stored and none failed |
+| API | Rejected a request without credentials (401) |
+| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
+| Audit | CloudTrail active |
+| Removal | 82 resources created and 82 deleted |
+
+**What the test corrected.** The first attempt failed: AWS rejected the alert topic policy and an event rule. Both were corrected in the test copy, the deployment then finished, and this version includes the same corrections. It also lets you turn off the reserved Lambda capacity, which does not fit in new accounts, and declares a bucket encryption setting that left a permanent pending change. That last setting passes the simulated tests, but has not been applied in AWS.
+
+![Deployment and tests after the corrections](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<div align="center"><sub>Deployment and tests after the corrections</sub></div>
+
+<details>
+<summary><b>All the console screenshots (8)</b></summary>
+
+The console is in Spanish. Grey boxes hide the account number and user.
+
+![First attempt: the two failures found](assets/aws-test/00-fallos-encontrados.png)
+
+<div align="center"><sub>First attempt: the two failures found</sub></div>
+
+![Dashboard on CloudFront, before sign-in](assets/aws-test/02-panel-en-cloudfront.png)
+
+<div align="center"><sub>Dashboard on CloudFront, before sign-in</sub></div>
+
+![Lambda functions](assets/aws-test/03-funciones-lambda.png)
+
+<div align="center"><sub>Lambda functions</sub></div>
+
+![SQS queues](assets/aws-test/04-colas-sqs.png)
+
+<div align="center"><sub>SQS queues</sub></div>
+
+![Nine fictitious alerts in DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)
+
+<div align="center"><sub>Nine fictitious alerts in DynamoDB</sub></div>
+
+![CloudTrail trail](assets/aws-test/06-auditoria-cloudtrail.png)
+
+<div align="center"><sub>CloudTrail trail</sub></div>
+
+![Everything deleted](assets/aws-test/07-eliminado-y-comprobado.png)
+
+<div align="center"><sub>Everything deleted</sub></div>
+
+</details>
+
+It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
+
 ## Scope
 
 **This is a demonstration with fictitious data.** The accounts, alerts and reviewers are examples. They do not come from a client, and this repository reports no client results.
@@ -112,7 +167,13 @@ The same checks run on every change.
 
 **What is still open.** Checkov, a security scanner for Terraform, records 171 passed checks and [38 failed ones](docs/SCAN-FINDINGS.md), explained one by one. The automated check shows all of them and fails if a new one appears. TFLint and OPA have not been validated.
 
-**What has not been deployed or tested in AWS.** This code has never been connected to an AWS account or to real alerts. Cognito sign-in and work across several accounts are also untested. The tool blocks cloud assessment, planning and deployment.
+**What has not been tested in AWS**
+
+- Signing in with Cognito and seeing alerts in the cloud dashboard.
+- Real alerts from Security Hub, GuardDuty, Inspector or Macie. The alerts went straight to the queue.
+- Work across several accounts.
+
+The tool itself still blocks cloud assessment, planning and deployment: the test ran Terraform directly.
 
 **Other limits**
 

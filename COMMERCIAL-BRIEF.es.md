@@ -33,7 +33,7 @@ No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el
 
 ## Qué está probado y qué no
 
-El puntaje, el panel y la aprobación simulada funcionan en local con alertas ficticias, y 40 pruebas de Python pasan en GitHub Actions. No se ha conectado a una cuenta de AWS ni a alertas reales. Checkov mantiene [38 hallazgos documentados](docs/SCAN-FINDINGS.md) en el código Terraform. [Registro de validación](VALIDATION.md)
+El puntaje, el panel y la aprobación simulada funcionan en local con alertas ficticias, y 40 pruebas de Python pasan en GitHub Actions. La infraestructura se desplegó una vez en una cuenta de AWS del autor, se probó con alertas ficticias y se eliminó. No se ha conectado a alertas reales. Checkov mantiene [38 hallazgos documentados](docs/SCAN-FINDINGS.md) en el código Terraform. [Registro de validación](VALIDATION.md)
 
 ## Qué queda fuera
 
