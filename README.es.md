@@ -49,6 +49,10 @@ Es un ejemplo completo, con alertas ficticias, de cómo ordenar, explicar y apro
 
 [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Motor, panel y seis planes de Terraform con proveedor simulado](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
 <details>
 <summary><b>Resultados y capturas adicionales (7)</b></summary>
 
@@ -108,11 +112,17 @@ Abre `http://127.0.0.1:8787` y detén el panel con Ctrl+C.
 
 ## Arquitectura
 
-![Arquitectura de seguridad: detección, procesamiento, almacenamiento, API y panel](architecture/diagrams/high-level.png)
+![Ingesta probada · datos ficticios. Amazon SQS → AWS Lambda → DynamoDB. Acceso a la API · sin credenciales. Cliente de prueba → API Gateway → HTTP 401.](assets/architecture-es.svg)
+
+**¿Dónde comenzó la prueba de ingesta?** Las alertas entraron directamente por SQS. El resultado cubre la escritura en DynamoDB y la cola de errores vacía. Falta probar la fuente real y la consulta autenticada.
+
+**Próxima validación.** Seguir un hallazgo de prueba desde la fuente hasta la API y confirmar que solo lo lee una identidad autorizada para esa cuenta y región.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Código](terraform/modules/automation/main.tf) · [Integración](security_platform/lambda_handlers.py) · [Ver captura relacionada](assets/aws-test/05-hallazgos-en-dynamodb.png)
 
 El diseño para AWS recoge alertas de Security Hub, las procesa con funciones Lambda y las guarda en DynamoDB. El panel las consulta a través de una API con inicio de sesión. La demostración local usa el mismo motor, con datos ficticios y una base de datos en tu computador.
 
-[Arquitectura y límites](docs/ARCHITECTURE.md) · [Diagrama editable](architecture/diagrams/high-level.svg)
+[Arquitectura y límites](docs/ARCHITECTURE.md) · [Diagrama editable](architecture/diagrams/high-level.svg) · [Vista general](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Detalles técnicos</b></summary>

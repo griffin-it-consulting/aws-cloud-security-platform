@@ -49,6 +49,10 @@ It is a worked example, using fictitious alerts, of how to rank, explain and app
 
 [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Engine, dashboard and six mock Terraform plans](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
 <details>
 <summary><b>Results and supporting screenshots (7)</b></summary>
 
@@ -108,11 +112,17 @@ Open `http://127.0.0.1:8787` and stop the dashboard with Ctrl+C.
 
 ## Architecture
 
-![Security architecture: detection, processing, storage, API and dashboard](architecture/diagrams/high-level.png)
+![Tested ingestion · synthetic data. Amazon SQS → AWS Lambda → DynamoDB. API access · no credentials. Test client → API Gateway → HTTP 401.](assets/architecture-en.svg)
+
+**Where did the ingestion test start?** Alerts entered directly through SQS. The run verified DynamoDB writes and an empty dead-letter queue. Live sources and authenticated reads still need testing.
+
+**Next validation.** Trace a test finding from its source to the API and confirm that only an identity authorized for its account and region can read it.
+
+[Architecture view](assets/architecture-en.svg) · [Source](terraform/modules/automation/main.tf) · [Integration](security_platform/lambda_handlers.py) · [Related screenshot](assets/aws-test/05-hallazgos-en-dynamodb.png)
 
 The AWS design collects alerts from Security Hub, processes them with Lambda functions and stores them in DynamoDB. The dashboard reads them through an API that requires sign-in. The local demonstration uses the same engine, with fictitious data and a database on your computer.
 
-[Architecture and limits](docs/ARCHITECTURE.md) · [Editable diagram](architecture/diagrams/high-level.svg)
+[Architecture and limits](docs/ARCHITECTURE.md) · [Editable diagram](architecture/diagrams/high-level.svg) · [Overview](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Technical details</b></summary>
