@@ -8,7 +8,7 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
-[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -38,6 +38,41 @@ It is a worked example, using fictitious alerts, of how to rank, explain and app
 ![Local dashboard with fictitious alerts](assets/dashboard.png)
 
 <div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
+
+## Tested in AWS
+
+**DynamoDB recorded all nine test alerts.** All nine synthetic alerts went directly to SQS. None reached the dead-letter queue. The API returned `401` without credentials. Live alert sources and Cognito sign-in were outside the test.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
+
+![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+[Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Results and supporting screenshots (7)</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Alerts | Nine fictitious alerts sent to the queue, nine stored and none failed |
+| API | Rejected a request without credentials (401) |
+| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
+| Audit | CloudTrail active |
+| Removal | 82 resources created and 82 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The first attempt failed on an SNS policy and an EventBridge rule. The run succeeded after fixes, with no Lambda concurrency reserved. Only mock tests covered the later S3 encryption change.
+
+- [Initial deployment errors](assets/aws-test/00-fallos-encontrados.png)
+- [Dashboard on CloudFront, before sign-in](assets/aws-test/02-panel-en-cloudfront.png)
+- [Lambda functions](assets/aws-test/03-funciones-lambda.png)
+- [SQS queues](assets/aws-test/04-colas-sqs.png)
+- [Nine fictitious alerts in DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)
+- [CloudTrail trail](assets/aws-test/06-auditoria-cloudtrail.png)
+- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## Try it
 
@@ -98,61 +133,6 @@ The AWS design collects alerts from Security Hub, processes them with Lambda fun
 
 </details>
 
-## Tested in AWS
-
-On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the six Terraform components with fictitious alerts. It used fictitious data and is not a client project.
-
-| What was tested | Result |
-| --- | --- |
-| Alerts | Nine fictitious alerts sent to the queue, nine stored and none failed |
-| API | Rejected a request without credentials (401) |
-| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
-| Audit | CloudTrail active |
-| Removal | 82 resources created and 82 deleted |
-
-**What the test corrected.** The first attempt failed: AWS rejected the alert topic policy and an event rule. Both were corrected in the test copy, the deployment then finished, and this version includes the same corrections. It also lets you turn off the reserved Lambda capacity, which does not fit in new accounts, and declares a bucket encryption setting that left a permanent pending change. That last setting passes the simulated tests, but has not been applied in AWS.
-
-![Deployment and tests after the corrections](assets/aws-test/01-despliegue-y-pruebas.png)
-
-<div align="center"><sub>Deployment and tests after the corrections</sub></div>
-
-<details>
-<summary><b>All the console screenshots (8)</b></summary>
-
-The console is in Spanish. Grey boxes hide the account number and user.
-
-![First attempt: the two failures found](assets/aws-test/00-fallos-encontrados.png)
-
-<div align="center"><sub>First attempt: the two failures found</sub></div>
-
-![Dashboard on CloudFront, before sign-in](assets/aws-test/02-panel-en-cloudfront.png)
-
-<div align="center"><sub>Dashboard on CloudFront, before sign-in</sub></div>
-
-![Lambda functions](assets/aws-test/03-funciones-lambda.png)
-
-<div align="center"><sub>Lambda functions</sub></div>
-
-![SQS queues](assets/aws-test/04-colas-sqs.png)
-
-<div align="center"><sub>SQS queues</sub></div>
-
-![Nine fictitious alerts in DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)
-
-<div align="center"><sub>Nine fictitious alerts in DynamoDB</sub></div>
-
-![CloudTrail trail](assets/aws-test/06-auditoria-cloudtrail.png)
-
-<div align="center"><sub>CloudTrail trail</sub></div>
-
-![Everything deleted](assets/aws-test/07-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Everything deleted</sub></div>
-
-</details>
-
-It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
-
 ## Scope
 
 **This is a demonstration with fictitious data.** The accounts, alerts and reviewers are examples. They do not come from a client, and this repository reports no client results.
@@ -189,7 +169,7 @@ The tool itself still blocks cloud assessment, planning and deployment: the test
 
 ## Contact
 
-**Next step: a security review of your AWS account.** It can start with a single source of alerts. The result can be a prioritized list of risks, each with an explanation and a proposed owner. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which security tools you use, how many accounts and Regions you have and which decision you want to improve.
+**Next step: a security review of your AWS account.** It can start with a single source of alerts. The result can be a prioritized list of risks, each with an explanation and a proposed owner. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which security tools you use, how many accounts and Regions you have and which decision you want to improve.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 
@@ -199,7 +179,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

@@ -8,7 +8,7 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
-[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -38,6 +38,41 @@ Es un ejemplo completo, con alertas ficticias, de cómo ordenar, explicar y apro
 ![Panel local con alertas ficticias](assets/dashboard.png)
 
 <div align="center"><sub>Panel propio de la demostración, con datos ficticios. No es la consola de AWS.</sub></div>
+
+## Probada en AWS
+
+**DynamoDB registró las nueve alertas de prueba.** Las alertas ficticias entraron por SQS y ninguna terminó en la cola de errores. La API respondió `401` sin credenciales. La prueba no cubrió la recepción de alertas reales ni el inicio de sesión con Cognito.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
+
+![CloudShell muestra nueve alertas enviadas, nueve registros en DynamoDB y cero mensajes en la cola de errores.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+[Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Resultados y capturas adicionales (7)</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Alertas | Nueve alertas ficticias enviadas a la cola, nueve guardadas y ninguna fallida |
+| API | Rechazó una petición sin credenciales (401) |
+| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
+| Auditoría | CloudTrail activo |
+| Eliminación | 82 recursos creados y 82 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+El primer intento falló por la política de SNS y una regla de EventBridge. La prueba se completó tras corregirlas, sin reservar capacidad de Lambda. El cambio posterior en el cifrado de S3 solo se validó con pruebas simuladas.
+
+- [Errores del primer despliegue](assets/aws-test/00-fallos-encontrados.png)
+- [Panel en CloudFront, antes de iniciar sesión](assets/aws-test/02-panel-en-cloudfront.png)
+- [Funciones Lambda](assets/aws-test/03-funciones-lambda.png)
+- [Colas SQS](assets/aws-test/04-colas-sqs.png)
+- [Nueve alertas ficticias en DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)
+- [Auditoría de CloudTrail](assets/aws-test/06-auditoria-cloudtrail.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## Pruébala
 
@@ -98,61 +133,6 @@ El diseño para AWS recoge alertas de Security Hub, las procesa con funciones La
 
 </details>
 
-## Probada en AWS
-
-El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió los seis componentes de Terraform con alertas ficticias. Usó datos ficticios y no es un proyecto de un cliente.
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Alertas | Nueve alertas ficticias enviadas a la cola, nueve guardadas y ninguna fallida |
-| API | Rechazó una petición sin credenciales (401) |
-| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
-| Auditoría | CloudTrail activo |
-| Eliminación | 82 recursos creados y 82 eliminados |
-
-**Qué corrigió la prueba.** El primer intento falló: AWS rechazó la política del tema de alertas y una regla de eventos. Ambas se corrigieron en la copia de prueba, el despliegue terminó y esta versión incluye las mismas correcciones. También permite desactivar la capacidad reservada de Lambda, que no cabe en cuentas nuevas, y declara un ajuste de cifrado de buckets que dejaba un cambio pendiente permanente. Ese último ajuste pasa las pruebas simuladas, pero no se ha aplicado en AWS.
-
-![Despliegue y pruebas tras las correcciones](assets/aws-test/01-despliegue-y-pruebas.png)
-
-<div align="center"><sub>Despliegue y pruebas tras las correcciones</sub></div>
-
-<details>
-<summary><b>Todos los pantallazos de la consola (8)</b></summary>
-
-Los recuadros grises ocultan el número de cuenta y el usuario.
-
-![Primer intento: los dos fallos encontrados](assets/aws-test/00-fallos-encontrados.png)
-
-<div align="center"><sub>Primer intento: los dos fallos encontrados</sub></div>
-
-![Panel en CloudFront, antes de iniciar sesión](assets/aws-test/02-panel-en-cloudfront.png)
-
-<div align="center"><sub>Panel en CloudFront, antes de iniciar sesión</sub></div>
-
-![Funciones Lambda](assets/aws-test/03-funciones-lambda.png)
-
-<div align="center"><sub>Funciones Lambda</sub></div>
-
-![Colas SQS](assets/aws-test/04-colas-sqs.png)
-
-<div align="center"><sub>Colas SQS</sub></div>
-
-![Nueve alertas ficticias en DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)
-
-<div align="center"><sub>Nueve alertas ficticias en DynamoDB</sub></div>
-
-![Auditoría de CloudTrail](assets/aws-test/06-auditoria-cloudtrail.png)
-
-<div align="center"><sub>Auditoría de CloudTrail</sub></div>
-
-![Todo eliminado](assets/aws-test/07-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Todo eliminado</sub></div>
-
-</details>
-
-Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](VALIDATION.md#aws-test--2026-12-26)
-
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Las cuentas, alertas y revisores son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -189,7 +169,7 @@ La herramienta sigue bloqueando la evaluación, el plan y el despliegue en la nu
 
 ## Contacto
 
-**Siguiente paso: una revisión de seguridad de tu cuenta de AWS.** Puede empezar con una sola fuente de alertas. El resultado puede ser una lista priorizada de riesgos, con su explicación y un responsable propuesto para cada uno. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué herramientas de seguridad usas, cuántas cuentas y regiones tienes y qué decisión quieres mejorar.
+**Siguiente paso: una revisión de seguridad de tu cuenta de AWS.** Puede empezar con una sola fuente de alertas. El resultado puede ser una lista priorizada de riesgos, con su explicación y un responsable propuesto para cada uno. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué herramientas de seguridad usas, cuántas cuentas y regiones tienes y qué decisión quieres mejorar.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
@@ -199,7 +179,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
