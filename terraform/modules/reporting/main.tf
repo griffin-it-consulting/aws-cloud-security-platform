@@ -64,6 +64,18 @@ resource "aws_s3_bucket_versioning" "frontend" {
   bucket = aws_s3_bucket.frontend.id
   versioning_configuration { status = "Enabled" }
 }
+# Deletes only versions that were already replaced or deleted. Current files are never removed.
+resource "aws_s3_bucket_lifecycle_configuration" "frontend" {
+  bucket     = aws_s3_bucket.frontend.id
+  depends_on = [aws_s3_bucket_versioning.frontend]
+  rule {
+    id     = "retention"
+    status = "Enabled"
+    filter {}
+    noncurrent_version_expiration { noncurrent_days = 90 }
+    abort_incomplete_multipart_upload { days_after_initiation = 7 }
+  }
+}
 resource "aws_cloudfront_origin_access_control" "frontend" {
   name                              = "${var.name}-${var.region}"
   origin_access_control_origin_type = "s3"

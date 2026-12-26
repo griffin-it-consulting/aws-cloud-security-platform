@@ -4,12 +4,6 @@
       "file": "/main.tf",
       "findings": [
         {
-          "resource": "aws_kms_key.state",
-          "check_ids": [
-            "CKV2_AWS_64"
-          ]
-        },
-        {
           "resource": "module.platform.aws_cloudfront_distribution.frontend",
           "check_ids": [
             "CKV2_AWS_42",
@@ -37,7 +31,6 @@
         {
           "resource": "module.platform.aws_s3_bucket.frontend",
           "check_ids": [
-            "CKV2_AWS_61",
             "CKV2_AWS_62",
             "CKV_AWS_144",
             "CKV_AWS_145",

@@ -3,6 +3,11 @@ resource "aws_kms_key" "state" {
   deletion_window_in_days = 30
   description             = "Terraform state encryption"
   tags                    = local.tags
+  # Same access as the AWS default policy, written out: IAM policies in this account decide who uses the key.
+  policy = jsonencode({
+    Version   = "2012-10-17"
+    Statement = [{ Sid = "AccountAdministration", Effect = "Allow", Principal = { AWS = "arn:aws:iam::${var.account_id}:root" }, Action = "kms:*", Resource = "*" }]
+  })
   lifecycle { prevent_destroy = true }
 }
 module "state" {
