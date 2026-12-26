@@ -10,3 +10,32 @@ variables {
 run "mock_plan" {
   command = plan
 }
+run "event_bus_target" {
+  command = plan
+  module { source = "../../modules/automation" }
+  variables {
+    name       = "synthetic"
+    lambda_zip = "../../../build/lambda.zip"
+  }
+  assert {
+    condition     = length(aws_cloudwatch_event_target.forward.retry_policy) == 0
+    error_message = "EventBridge rejects a retry policy on an event bus target."
+  }
+  assert {
+    condition     = aws_lambda_function.processor.reserved_concurrent_executions == 5
+    error_message = "The processor must reserve concurrency by default."
+  }
+}
+run "small_account" {
+  command = plan
+  module { source = "../../modules/automation" }
+  variables {
+    name                 = "synthetic"
+    lambda_zip           = "../../../build/lambda.zip"
+    reserved_concurrency = -1
+  }
+  assert {
+    condition     = aws_lambda_function.processor.reserved_concurrent_executions == -1
+    error_message = "Accounts with a low concurrency limit must be able to reserve none."
+  }
+}

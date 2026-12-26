@@ -2,7 +2,7 @@
 
 Do not submit credentials, customer findings or exploit details in public issues. Contact the repository owner through the linked professional profile for coordinated reporting.
 
-This release has no authorized live AWS execution. Credential-free mock validation does not prove IAM integration, event delivery, Cognito login or recovery in a real account. Local loopback serving is for a trusted workstation only. Caller-supplied local actor names cannot enforce real separation of duties.
+This release was run in AWS only for a [short test](VALIDATION.md#aws-test--2026-12-26) with fictitious alerts. Credential-free mock validation does not prove IAM integration, event delivery, Cognito login or recovery in a real account. Local loopback serving is for a trusted workstation only. Caller-supplied local actor names cannot enforce real separation of duties.
 
 Threats addressed in code include cross-scope queries, stale updates, repeat events, unsafe exports, expired approvals and resource drift. Cloud readers have no mutation API. The worker has only table write/read, queue and logging permissions. Source events remain a trust boundary: only authorized event publishers may deliver findings.
 

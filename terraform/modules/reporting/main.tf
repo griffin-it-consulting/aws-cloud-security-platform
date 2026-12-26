@@ -35,11 +35,24 @@ resource "aws_sns_topic" "alerts" {
   kms_master_key_id = var.kms_key_arn
   tags              = var.tags
 }
+# SNS rejects "SNS:*" in a topic policy, so the actions are listed one by one.
+locals {
+  topic_actions = [
+    "sns:AddPermission",
+    "sns:DeleteTopic",
+    "sns:GetTopicAttributes",
+    "sns:ListSubscriptionsByTopic",
+    "sns:Publish",
+    "sns:RemovePermission",
+    "sns:SetTopicAttributes",
+    "sns:Subscribe",
+  ]
+}
 resource "aws_sns_topic_policy" "alerts" {
   arn = aws_sns_topic.alerts.arn
   policy = jsonencode({ Version = "2012-10-17", Statement = [
-    { Effect = "Allow", Principal = { AWS = "arn:aws:iam::${var.account_id}:root" }, Action = "SNS:*", Resource = aws_sns_topic.alerts.arn },
-    { Effect = "Allow", Principal = { Service = "cloudwatch.amazonaws.com" }, Action = "sns:Publish", Resource = aws_sns_topic.alerts.arn, Condition = { StringEquals = { "aws:SourceAccount" = var.account_id } } }
+    { Sid = "AccountAdministration", Effect = "Allow", Principal = { AWS = "arn:aws:iam::${var.account_id}:root" }, Action = local.topic_actions, Resource = aws_sns_topic.alerts.arn },
+    { Sid = "CloudWatchAlarms", Effect = "Allow", Principal = { Service = "cloudwatch.amazonaws.com" }, Action = "sns:Publish", Resource = aws_sns_topic.alerts.arn, Condition = { StringEquals = { "aws:SourceAccount" = var.account_id } } }
   ] })
 }
 resource "aws_s3_bucket" "frontend" {
@@ -58,6 +71,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "frontend" {
   bucket = aws_s3_bucket.frontend.id
   rule {
     apply_server_side_encryption_by_default { sse_algorithm = "AES256" }
+    blocked_encryption_types = ["SSE-C"]
   }
 }
 resource "aws_s3_bucket_versioning" "frontend" {
@@ -236,7 +250,7 @@ resource "aws_lambda_function" "reader" {
   publish                        = true
   timeout                        = 15
   memory_size                    = 256
-  reserved_concurrent_executions = 5
+  reserved_concurrent_executions = var.reserved_concurrency
   environment {
     variables = { FINDINGS_TABLE = aws_dynamodb_table.findings.name, ALLOWED_ACCOUNTS = join(",", var.allowed_accounts), ALLOWED_REGIONS = var.region, EXPECTED_ISSUER = "https://cognito-idp.${var.region}.amazonaws.com/${aws_cognito_user_pool.dashboard.id}", CLIENT_ID = aws_cognito_user_pool_client.dashboard.id }
   }

@@ -1,13 +1,14 @@
 module "platform" {
-  source           = "../../modules/reporting"
-  name             = local.name
-  account_id       = var.account_id
-  region           = var.region
-  tags             = local.tags
-  kms_key_arn      = var.kms_key_arn
-  lambda_zip       = var.lambda_zip
-  allowed_accounts = var.allowed_accounts
-  enable_pitr      = var.enable_pitr
+  source               = "../../modules/reporting"
+  name                 = local.name
+  account_id           = var.account_id
+  region               = var.region
+  tags                 = local.tags
+  kms_key_arn          = var.kms_key_arn
+  lambda_zip           = var.lambda_zip
+  allowed_accounts     = var.allowed_accounts
+  reserved_concurrency = var.reserved_concurrency
+  enable_pitr          = var.enable_pitr
 }
 output "table_name" { value = module.platform.table_name }
 output "table_arn" { value = module.platform.table_arn }
