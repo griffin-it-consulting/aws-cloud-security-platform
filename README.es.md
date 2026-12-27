@@ -18,16 +18,16 @@
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
 
-![CloudShell muestra nueve alertas enviadas, nueve registros en DynamoDB y cero mensajes en la cola de errores.](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell muestra nueve alertas enviadas, nueve registros en DynamoDB y cero mensajes en la cola de errores.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/aws-test/05-hallazgos-en-dynamodb.png"><img alt="Nueve alertas ficticias en DynamoDB" width="400" src="assets/aws-test/05-hallazgos-en-dynamodb.png"></a><br><sub>Nueve alertas ficticias en DynamoDB</sub></td>
-<td valign="top"><a href="assets/aws-test/04-colas-sqs.png"><img alt="Colas SQS" width="400" src="assets/aws-test/04-colas-sqs.png"></a><br><sub>Colas SQS</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform/2"><img alt="Nueve alertas ficticias en DynamoDB" width="400" src="assets/aws-test/05-hallazgos-en-dynamodb.png"></a><br><sub>Nueve alertas ficticias en DynamoDB · <a href="assets/aws-test/05-hallazgos-en-dynamodb.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform/3"><img alt="Colas SQS" width="400" src="assets/aws-test/04-colas-sqs.png"></a><br><sub>Colas SQS · <a href="assets/aws-test/04-colas-sqs.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
 **GitHub Actions** · [Motor, panel y seis planes de Terraform con proveedor simulado](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
 
