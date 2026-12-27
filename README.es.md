@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS Cloud Security &amp; CSPM Platform" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS 05/07 · AWS Cloud Security &amp; CSPM Platform" width="100%"></a>
 
 # AWS Cloud Security & CSPM Platform
 
-**Seguir una alerta desde SQS hasta DynamoDB y comprobar qué ocurre cuando se consulta la API sin credenciales.**
+**¿Cómo seguir una alerta desde la cola hasta la base de datos y verificar el acceso a la API?**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
-[Evidencia (8)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[English](README.md) · [Evidencia (8)](#probada-en-aws) · [Arquitectura](#arquitectura) · [Pruébala](#pruébala) · [Alcance](#alcance) · [Contacto](#contacto)
 
 </div>
 
 ## Probada en AWS
 
+DynamoDB registró **9 de 9 alertas de prueba**. Ninguna llegó a la cola de errores. [Captura](assets/aws-test/01-despliegue-y-pruebas.png)
+
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
 
-| Control | Evidencia | Fuente |
-| --- | --- | --- |
-| Prueba | DynamoDB registró las 9 alertas de prueba. Ninguna llegó a la cola de errores. | [Captura](assets/aws-test/01-despliegue-y-pruebas.png) |
-| Resultado | La API respondió 401 sin credenciales y S3 rechazó el acceso directo con 403. | [Registro](VALIDATION.md#aws-test--2026-12-26) |
-| Retiro | 82 recursos creados y 82 eliminados con Terraform. | [Captura](assets/aws-test/07-eliminado-y-comprobado.png) |
-| Seguridad | Dependencias y Terraform. El informe de referencia documenta 38 comprobaciones fallidas en Checkov. | [Análisis](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171903) · [Hallazgos](docs/SCAN-FINDINGS.md) |
-| Límite | Faltan las pruebas con alertas de origen real e inicio de sesión con Cognito. | [Alcance](#alcance) |
+| Control | Resultado y evidencia |
+| --- | --- |
+| **Acceso** | La API respondió 401 sin credenciales y S3 rechazó el acceso directo con 403. [Registro](VALIDATION.md#aws-test--2026-12-26) |
+| **Retiro** | 82 recursos creados y 82 eliminados con Terraform. [Captura](assets/aws-test/07-eliminado-y-comprobado.png) |
+| **Seguridad** | Dependencias y Terraform. El informe de referencia documenta 38 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171903) · [Hallazgos](docs/SCAN-FINDINGS.md) |
+
+> **Límite de la prueba.** Faltan las pruebas con alertas de origen real e inicio de sesión con Cognito. [Alcance](#alcance)
 
 [Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
@@ -142,6 +144,8 @@ Es un ejemplo completo, con alertas ficticias, de cómo ordenar, explicar y apro
 
 ## Pruébala
 
+Genera el panel local con alertas ficticias y revisa cómo cambia la puntuación de riesgo según los datos disponibles.
+
 <details>
 <summary><b>Reproducir la prueba local paso a paso</b></summary>
 
@@ -179,6 +183,8 @@ Abre `http://127.0.0.1:8787` y detén el panel con Ctrl+C.
 
 ## Alcance
 
+[Registro completo de validación](VALIDATION.md) · Cobertura, riesgos y comprobaciones pendientes
+
 <details>
 <summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
@@ -212,28 +218,38 @@ La herramienta sigue bloqueando la evaluación, el plan y el despliegue en la nu
 
 **Costos y seguridad.** Ejecutarla en tu computador no genera cargos de AWS. Desplegarla sí generaría cargos en cada cuenta y región, y no hay una estimación mensual verificada: lee antes la [guía de costos](COST-ESTIMATION.md) y las [notas de seguridad](SECURITY.md). Usa solo datos ficticios o sin información sensible.
 
-[Registro completo de validación](VALIDATION.md)
-
 </details>
 
 ## Contacto
 
-**Siguiente paso: una revisión de seguridad de tu cuenta de AWS.** Puede empezar con una sola fuente de alertas. El resultado puede ser una lista priorizada de riesgos, con su explicación y un responsable propuesto para cada uno. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué herramientas de seguridad usas, cuántas cuentas y regiones tienes y qué decisión quieres mejorar.
+Elige una fuente de alertas e indica quién puede autorizar una respuesta.
 
-Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+**[Solicitar una revisión](https://griffin-it-consulting.github.io/?lang=es#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 1.0.0 (preliminar)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering)
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 1.0.0 (preliminar)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/releases/tag/v1.0.0-engineering)
 
 **Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
 ## Autor
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=es)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-Más demostraciones: [Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md) &nbsp;·&nbsp; [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
+[04 · Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) &nbsp; → &nbsp; **05 / 07** &nbsp; → &nbsp; [06 · Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md)
 
 </div>
