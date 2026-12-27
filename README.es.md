@@ -8,9 +8,55 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
-[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia (8)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
+
+## Probada en AWS
+
+**DynamoDB registró las nueve alertas de prueba.** Las alertas ficticias entraron por SQS y ninguna terminó en la cola de errores. La API respondió `401` sin credenciales. La prueba no cubrió la recepción de alertas reales ni el inicio de sesión con Cognito.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
+
+![CloudShell muestra nueve alertas enviadas, nueve registros en DynamoDB y cero mensajes en la cola de errores.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/05-hallazgos-en-dynamodb.png"><img alt="Nueve alertas ficticias en DynamoDB" width="400" src="assets/aws-test/05-hallazgos-en-dynamodb.png"></a><br><sub>Nueve alertas ficticias en DynamoDB</sub></td>
+<td valign="top"><a href="assets/aws-test/04-colas-sqs.png"><img alt="Colas SQS" width="400" src="assets/aws-test/04-colas-sqs.png"></a><br><sub>Colas SQS</sub></td>
+</tr>
+</table>
+
+[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Motor, panel y seis planes de Terraform con proveedor simulado](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
+<details>
+<summary><b>Ver resultados y alcance de la prueba</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Alertas | Nueve alertas ficticias enviadas a la cola, nueve guardadas y ninguna fallida |
+| API | Rechazó una petición sin credenciales (401) |
+| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
+| Auditoría | CloudTrail activo |
+| Eliminación | 82 recursos creados y 82 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+El primer intento falló por la política de SNS y una regla de EventBridge. La prueba se completó tras corregirlas, sin reservar capacidad de Lambda. El cambio posterior en el cifrado de S3 solo se validó con pruebas simuladas.
+
+**Más capturas**
+
+- [Errores del primer despliegue](assets/aws-test/00-fallos-encontrados.png)
+- [Panel en CloudFront, antes de iniciar sesión](assets/aws-test/02-panel-en-cloudfront.png)
+- [Funciones Lambda](assets/aws-test/03-funciones-lambda.png)
+- [Auditoría de CloudTrail](assets/aws-test/06-auditoria-cloudtrail.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## El problema
 
@@ -38,45 +84,6 @@ Es un ejemplo completo, con alertas ficticias, de cómo ordenar, explicar y apro
 ![Panel local con alertas ficticias](assets/dashboard.png)
 
 <div align="center"><sub>Panel propio de la demostración, con datos ficticios. No es la consola de AWS.</sub></div>
-
-## Probada en AWS
-
-**DynamoDB registró las nueve alertas de prueba.** Las alertas ficticias entraron por SQS y ninguna terminó en la cola de errores. La API respondió `401` sin credenciales. La prueba no cubrió la recepción de alertas reales ni el inicio de sesión con Cognito.
-
-26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
-
-![CloudShell muestra nueve alertas enviadas, nueve registros en DynamoDB y cero mensajes en la cola de errores.](assets/aws-test/01-despliegue-y-pruebas.png)
-
-[Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Motor, panel y seis planes de Terraform con proveedor simulado](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Resultados y capturas adicionales (7)</b></summary>
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Alertas | Nueve alertas ficticias enviadas a la cola, nueve guardadas y ninguna fallida |
-| API | Rechazó una petición sin credenciales (401) |
-| Panel | Servido por CloudFront con HTTPS. Abrir el bucket directamente devolvió 403 |
-| Auditoría | CloudTrail activo |
-| Eliminación | 82 recursos creados y 82 eliminados |
-
-Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
-
-El primer intento falló por la política de SNS y una regla de EventBridge. La prueba se completó tras corregirlas, sin reservar capacidad de Lambda. El cambio posterior en el cifrado de S3 solo se validó con pruebas simuladas.
-
-- [Errores del primer despliegue](assets/aws-test/00-fallos-encontrados.png)
-- [Panel en CloudFront, antes de iniciar sesión](assets/aws-test/02-panel-en-cloudfront.png)
-- [Funciones Lambda](assets/aws-test/03-funciones-lambda.png)
-- [Colas SQS](assets/aws-test/04-colas-sqs.png)
-- [Nueve alertas ficticias en DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)
-- [Auditoría de CloudTrail](assets/aws-test/06-auditoria-cloudtrail.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png)
-
-</details>
 
 ## Pruébala
 

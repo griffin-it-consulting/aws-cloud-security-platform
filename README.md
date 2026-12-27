@@ -8,9 +8,55 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
-[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence (8)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
+
+## Tested in AWS
+
+**DynamoDB recorded all nine test alerts.** All nine synthetic alerts went directly to SQS. None reached the dead-letter queue. The API returned `401` without credentials. Live alert sources and Cognito sign-in were outside the test.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
+
+![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/05-hallazgos-en-dynamodb.png"><img alt="Nine fictitious alerts in DynamoDB" width="400" src="assets/aws-test/05-hallazgos-en-dynamodb.png"></a><br><sub>Nine fictitious alerts in DynamoDB</sub></td>
+<td valign="top"><a href="assets/aws-test/04-colas-sqs.png"><img alt="SQS queues" width="400" src="assets/aws-test/04-colas-sqs.png"></a><br><sub>SQS queues</sub></td>
+</tr>
+</table>
+
+[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Engine, dashboard and six mock Terraform plans](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
+<details>
+<summary><b>View results and test scope</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Alerts | Nine fictitious alerts sent to the queue, nine stored and none failed |
+| API | Rejected a request without credentials (401) |
+| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
+| Audit | CloudTrail active |
+| Removal | 82 resources created and 82 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The first attempt failed on an SNS policy and an EventBridge rule. The run succeeded after fixes, with no Lambda concurrency reserved. Only mock tests covered the later S3 encryption change.
+
+**Additional screenshots**
+
+- [Initial deployment errors](assets/aws-test/00-fallos-encontrados.png)
+- [Dashboard on CloudFront, before sign-in](assets/aws-test/02-panel-en-cloudfront.png)
+- [Lambda functions](assets/aws-test/03-funciones-lambda.png)
+- [CloudTrail trail](assets/aws-test/06-auditoria-cloudtrail.png)
+- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## The problem
 
@@ -38,45 +84,6 @@ It is a worked example, using fictitious alerts, of how to rank, explain and app
 ![Local dashboard with fictitious alerts](assets/dashboard.png)
 
 <div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
-
-## Tested in AWS
-
-**DynamoDB recorded all nine test alerts.** All nine synthetic alerts went directly to SQS. None reached the dead-letter queue. The API returned `401` without credentials. Live alert sources and Cognito sign-in were outside the test.
-
-26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
-
-![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](assets/aws-test/01-despliegue-y-pruebas.png)
-
-[Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Engine, dashboard and six mock Terraform plans](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>Results and supporting screenshots (7)</b></summary>
-
-| What was tested | Result |
-| --- | --- |
-| Alerts | Nine fictitious alerts sent to the queue, nine stored and none failed |
-| API | Rejected a request without credentials (401) |
-| Dashboard | Served by CloudFront over HTTPS. Opening the bucket directly returned 403 |
-| Audit | CloudTrail active |
-| Removal | 82 resources created and 82 deleted |
-
-The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
-
-The first attempt failed on an SNS policy and an EventBridge rule. The run succeeded after fixes, with no Lambda concurrency reserved. Only mock tests covered the later S3 encryption change.
-
-- [Initial deployment errors](assets/aws-test/00-fallos-encontrados.png)
-- [Dashboard on CloudFront, before sign-in](assets/aws-test/02-panel-en-cloudfront.png)
-- [Lambda functions](assets/aws-test/03-funciones-lambda.png)
-- [SQS queues](assets/aws-test/04-colas-sqs.png)
-- [Nine fictitious alerts in DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)
-- [CloudTrail trail](assets/aws-test/06-auditoria-cloudtrail.png)
-- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
-
-</details>
 
 ## Try it
 
