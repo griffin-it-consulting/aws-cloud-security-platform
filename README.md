@@ -4,7 +4,7 @@
 
 # AWS Cloud Security & CSPM Platform
 
-**Decide which AWS security alert to handle first, and who approves the fix, with evidence you can review.**
+**Trace a finding from SQS to DynamoDB and check how the API handles unauthenticated requests.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/workflows/checks.yml)
 
@@ -14,11 +14,24 @@
 
 ## Tested in AWS
 
-**DynamoDB recorded all nine test alerts.** All nine synthetic alerts went directly to SQS. None reached the dead-letter queue. The API returned `401` without credentials. Live alert sources and Cognito sign-in were outside the test.
-
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
 
+| Check | Evidence | Source |
+| --- | --- | --- |
+| Test | DynamoDB recorded all 9 test findings. None reached the dead-letter queue. | [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png) |
+| Result | The API returned 401 without credentials and S3 denied direct access with 403. | [Record](VALIDATION.md#aws-test--2026-12-26) |
+| Cleanup | 82 resources created and 82 removed with Terraform. | [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png) |
+| Security | Dependencies and Terraform. The reference report documents 38 failed Checkov checks. | [Scan](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171903) · [Findings](docs/SCAN-FINDINGS.md) |
+| Limit | Live alert sources and Cognito sign-in remain untested. | [Scope](#scope) |
+
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform)
+
+<details>
+<summary><b>Full results and original screenshots</b></summary>
+
+**DynamoDB recorded all nine test alerts.** All nine synthetic alerts went directly to SQS. None reached the dead-letter queue. The API returned `401` without credentials. Live alert sources and Cognito sign-in were outside the test.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform/3"><img alt="SQS queues" width="400" src="assets/aws-test/04-colas-sqs.png"></a><br><sub>SQS queues · <a href="assets/aws-test/04-colas-sqs.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Engine, dashboard and six mock Terraform plans](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>View results and test scope</b></summary>
 
 | What was tested | Result |
 | --- | --- |
@@ -58,64 +62,18 @@ The first attempt failed on an SNS policy and an EventBridge rule. The run succe
 
 </details>
 
-## The problem
+### GitHub Actions verification
 
-AWS security tools can produce a lot of alerts. Your team has to decide where to start, and needs answers:
+[Automated checks](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171863) · [Security](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171903) · [b591774](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/b59177405d9ceab57381bb4119821e39741e1b22)
 
-- Which alert comes first, and why?
-- Which part of the account was reviewed, and what was never assessed?
-- Who approves a fix before it is applied?
-- What evidence is left for an audit?
+<details>
+<summary><b>Reference run and methodology</b></summary>
 
-A long list of alerts with no priority and no owner does not reduce risk.
+**GitHub Actions** · [Engine, dashboard and six mock Terraform plans](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/51960435189) · [561b897](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/561b897aee4905b71662be2c391bd9df10afa70a)
 
-## What this demonstration delivers
+These checks deploy no resources. The CloudShell screenshot records a separate test.
 
-It is a worked example, using fictitious alerts, of how to rank, explain and approve security responses before changing anything in AWS.
-
-| Question | What you can look at |
-| --- | --- |
-| What comes first? | A list ranked by risk, with an explanation of each score |
-| What is still unknown? | A visible risk range when there is not enough context |
-| What was assessed? | Coverage and results kept apart: what was not reviewed does not count as passed |
-| Who approves? | Fix proposals with a second reviewer, expiry and change detection (simulated) |
-| What is recorded? | Export to JSON, CSV and HTML |
-
-![Local dashboard with fictitious alerts](assets/dashboard.png)
-
-<div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
-
-## Try it
-
-Everything here runs on your computer. You need Git, Python 3.10 or later, Node.js and npm. No AWS account is needed and nothing is created in AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/griffin-it-consulting/aws-cloud-security-platform.git
-cd aws-cloud-security-platform
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock
-.\.venv\Scripts\python.exe -m security_platform build
-.\.venv\Scripts\python.exe -m security_platform local
-```
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-cloud-security-platform.git
-cd aws-cloud-security-platform
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m security_platform build
-.venv/bin/python -m security_platform local
-```
-
-Open `http://127.0.0.1:8787` and stop the dashboard with Ctrl+C.
-
-**What to look at.** A high-severity alert with no other context shows a risk of 30 to 90 and is ranked as 90. The range shows what still has to be found out: whether it is exposed to the Internet, how important the resource is and what data it holds.
-
-[All commands](QUICKSTART.md)
+</details>
 
 ## Architecture
 
@@ -150,7 +108,79 @@ The AWS design collects alerts from Security Hub, processes them with Lambda fun
 
 </details>
 
+<details>
+<summary><b>Problem, decisions and deliverables</b></summary>
+
+## The problem
+
+AWS security tools can produce a lot of alerts. Your team has to decide where to start, and needs answers:
+
+- Which alert comes first, and why?
+- Which part of the account was reviewed, and what was never assessed?
+- Who approves a fix before it is applied?
+- What evidence is left for an audit?
+
+A long list of alerts with no priority and no owner does not reduce risk.
+
+## What this demonstration delivers
+
+It is a worked example, using fictitious alerts, of how to rank, explain and approve security responses before changing anything in AWS.
+
+| Question | What you can look at |
+| --- | --- |
+| What comes first? | A list ranked by risk, with an explanation of each score |
+| What is still unknown? | A visible risk range when there is not enough context |
+| What was assessed? | Coverage and results kept apart: what was not reviewed does not count as passed |
+| Who approves? | Fix proposals with a second reviewer, expiry and change detection (simulated) |
+| What is recorded? | Export to JSON, CSV and HTML |
+
+![Local dashboard with fictitious alerts](assets/dashboard.png)
+
+<div align="center"><sub>The demonstration's own dashboard, with fictitious data. It is not the AWS console.</sub></div>
+
+</details>
+
+## Try it
+
+<details>
+<summary><b>Run the local test step by step</b></summary>
+
+Everything here runs on your computer. You need Git, Python 3.10 or later, Node.js and npm. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-cloud-security-platform.git
+cd aws-cloud-security-platform
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -m security_platform build
+.\.venv\Scripts\python.exe -m security_platform local
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-cloud-security-platform.git
+cd aws-cloud-security-platform
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m security_platform build
+.venv/bin/python -m security_platform local
+```
+
+Open `http://127.0.0.1:8787` and stop the dashboard with Ctrl+C.
+
+**What to look at.** A high-severity alert with no other context shows a risk of 30 to 90 and is ranked as 90. The range shows what still has to be found out: whether it is exposed to the Internet, how important the resource is and what data it holds.
+
+[All commands](QUICKSTART.md)
+
+</details>
+
 ## Scope
+
+<details>
+<summary><b>Coverage, previous checks and limitations</b></summary>
 
 **This is a demonstration with fictitious data.** The accounts, alerts and reviewers are examples. They do not come from a client, and this repository reports no client results.
 
@@ -184,6 +214,8 @@ The tool itself still blocks cloud assessment, planning and deployment: the test
 
 [Full validation record](VALIDATION.md)
 
+</details>
+
 ## Contact
 
 **Next step: a security review of your AWS account.** It can start with a single source of alerts. The result can be a prioritized list of risks, each with an explanation and a proposed owner. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which security tools you use, how many accounts and Regions you have and which decision you want to improve.
@@ -196,7 +228,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
