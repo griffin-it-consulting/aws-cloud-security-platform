@@ -14,33 +14,60 @@
 
 ## Tested in AWS
 
-DynamoDB recorded **9 of 9 test findings**. None reached the dead-letter queue. [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png)
+DynamoDB recorded **9 of 9 test findings**. None reached the dead-letter queue.
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
 
-| Check | Observed result and evidence |
-| --- | --- |
-| **Access** | The API returned 401 without credentials and S3 denied direct access with 403. [Record](VALIDATION.md#aws-test--2026-12-26) |
-| **Cleanup** | 82 resources created and 82 removed with Terraform. [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png) |
-| **Security** | Dependencies and Terraform. The reference report documents 38 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171903) · [Findings](docs/SCAN-FINDINGS.md) |
+<p><a href="assets/aws-test/01-despliegue-y-pruebas.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-en.svg">
+    <img src="assets/evidence-en.svg" width="100%" alt="Test summary · DYNAMODB · 9 / 9 findings stored. Dead-letter queue 0 messages. API without credentials HTTP 401. Direct S3 access HTTP 403.">
+  </picture>
+</a></p>
+
+[Original screenshot · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>View all 8 original screenshots</b></summary>
+
+**01 · Finding ingestion and access checks**
+
+[![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/01-despliegue-y-pruebas.png)
+
+[PNG · 1305 × 755](assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform)
+
+**02 · Nine test findings in DynamoDB**
+
+[![Nine test findings in DynamoDB](assets/aws-test/05-hallazgos-en-dynamodb.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/05-hallazgos-en-dynamodb.png)
+
+[PNG · 1305 × 755](assets/aws-test/05-hallazgos-en-dynamodb.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform/2)
+
+**03 · Amazon SQS queues**
+
+[![Amazon SQS queues](assets/aws-test/04-colas-sqs.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/04-colas-sqs.png)
+
+[PNG · 1305 × 755](assets/aws-test/04-colas-sqs.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform/3)
+
+**More screenshots**
+
+- [Initial deployment errors](assets/aws-test/00-fallos-encontrados.png) · 1305 × 755
+- [Dashboard on CloudFront, before sign-in](assets/aws-test/02-panel-en-cloudfront.png) · 1305 × 755
+- [Lambda functions](assets/aws-test/03-funciones-lambda.png) · 1305 × 755
+- [CloudTrail trail](assets/aws-test/06-auditoria-cloudtrail.png) · 1305 × 755
+- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png) · 1305 × 755
+
+</details>
+
+- **Access** · The API returned 401 without credentials and S3 denied direct access with 403. [Record](VALIDATION.md#aws-test--2026-12-26)
+- **Cleanup** · 82 resources created and 82 removed with Terraform. [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png)
+- **Security** · Dependencies and Terraform. The reference report documents 38 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171903) · [Findings](docs/SCAN-FINDINGS.md)
 
 > **Test boundary.** Live alert sources and Cognito sign-in remain untested. [Scope](#scope)
 
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform)
-
 <details>
-<summary><b>Full results and original screenshots</b></summary>
+<summary><b>Results and test conditions</b></summary>
 
 **DynamoDB recorded all nine test alerts.** All nine synthetic alerts went directly to SQS. None reached the dead-letter queue. The API returned `401` without credentials. Live alert sources and Cognito sign-in were outside the test.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform/2"><img alt="Nine fictitious alerts in DynamoDB" width="400" src="assets/aws-test/05-hallazgos-en-dynamodb.png"></a><br><sub>Nine fictitious alerts in DynamoDB · <a href="assets/aws-test/05-hallazgos-en-dynamodb.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform/3"><img alt="SQS queues" width="400" src="assets/aws-test/04-colas-sqs.png"></a><br><sub>SQS queues · <a href="assets/aws-test/04-colas-sqs.png">Original</a></sub></td>
-</tr>
-</table>
 
 | What was tested | Result |
 | --- | --- |
@@ -53,14 +80,6 @@ DynamoDB recorded **9 of 9 test findings**. None reached the dead-letter queue. 
 The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
 
 The first attempt failed on an SNS policy and an EventBridge rule. The run succeeded after fixes, with no Lambda concurrency reserved. Only mock tests covered the later S3 encryption change.
-
-**Additional screenshots**
-
-- [Initial deployment errors](assets/aws-test/00-fallos-encontrados.png)
-- [Dashboard on CloudFront, before sign-in](assets/aws-test/02-panel-en-cloudfront.png)
-- [Lambda functions](assets/aws-test/03-funciones-lambda.png)
-- [CloudTrail trail](assets/aws-test/06-auditoria-cloudtrail.png)
-- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
 
 </details>
 
