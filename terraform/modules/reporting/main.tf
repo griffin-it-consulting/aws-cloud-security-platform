@@ -150,6 +150,10 @@ resource "aws_cloudfront_distribution" "frontend" {
   viewer_certificate { cloudfront_default_certificate = true }
   tags = var.tags
 }
+resource "aws_s3_bucket_notification" "frontend" {
+  bucket      = aws_s3_bucket.frontend.id
+  eventbridge = true
+}
 resource "aws_s3_bucket_policy" "frontend" {
   bucket = aws_s3_bucket.frontend.id
   policy = jsonencode({ Version = "2012-10-17", Statement = [
@@ -228,7 +232,7 @@ resource "aws_iam_role" "reader" {
 }
 resource "aws_cloudwatch_log_group" "reader" {
   name              = "/aws/lambda/${var.name}-reader"
-  retention_in_days = 90
+  retention_in_days = var.log_retention_days
   kms_key_id        = var.kms_key_arn
   tags              = var.tags
 }
@@ -237,7 +241,9 @@ resource "aws_iam_role_policy" "reader" {
   policy = jsonencode({ Version = "2012-10-17", Statement = [
     { Effect = "Allow", Action = ["dynamodb:GetItem", "dynamodb:Query"], Resource = aws_dynamodb_table.findings.arn },
     { Effect = "Allow", Action = "kms:Decrypt", Resource = var.kms_key_arn },
-    { Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"], Resource = "${aws_cloudwatch_log_group.reader.arn}:*" }
+    { Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"], Resource = "${aws_cloudwatch_log_group.reader.arn}:*" },
+    # X-Ray does not support resource-level permissions for these two actions.
+    { Effect = "Allow", Action = ["xray:PutTraceSegments", "xray:PutTelemetryRecords"], Resource = "*" }
   ] })
 }
 resource "aws_lambda_function" "reader" {
@@ -251,6 +257,8 @@ resource "aws_lambda_function" "reader" {
   timeout                        = 15
   memory_size                    = 256
   reserved_concurrent_executions = var.reserved_concurrency
+  kms_key_arn                    = var.kms_key_arn
+  tracing_config { mode = "Active" }
   environment {
     variables = { FINDINGS_TABLE = aws_dynamodb_table.findings.name, ALLOWED_ACCOUNTS = join(",", var.allowed_accounts), ALLOWED_REGIONS = var.region, EXPECTED_ISSUER = "https://cognito-idp.${var.region}.amazonaws.com/${aws_cognito_user_pool.dashboard.id}", CLIENT_ID = aws_cognito_user_pool_client.dashboard.id }
   }
@@ -300,7 +308,7 @@ resource "aws_apigatewayv2_route" "reader" {
 }
 resource "aws_cloudwatch_log_group" "api" {
   name              = "/aws/lambda/${var.name}-api-access"
-  retention_in_days = 90
+  retention_in_days = var.log_retention_days
   kms_key_id        = var.kms_key_arn
 }
 resource "aws_apigatewayv2_stage" "live" {

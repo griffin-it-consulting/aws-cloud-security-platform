@@ -8,6 +8,7 @@ module "platform" {
   lambda_zip           = var.lambda_zip
   allowed_accounts     = var.allowed_accounts
   reserved_concurrency = var.reserved_concurrency
+  log_retention_days   = var.log_retention_days
   enable_pitr          = var.enable_pitr
 }
 output "table_name" { value = module.platform.table_name }

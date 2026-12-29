@@ -24,6 +24,10 @@ The first attempt failed: AWS rejected the alert topic policy and an event rule.
 
 Customer-managed KMS keys stayed scheduled for deletion for seven days, the minimum AWS allows. The cost of the test was not measured. [Screenshots](README.md#tested-in-aws)
 
+## Local checks — 2026-12-29
+
+Twelve Checkov findings were fixed. Checkov 3.2.495 now reports 183 passed and 26 failed checks, all [documented](docs/SCAN-FINDINGS.md). The 40 Python tests and nine Terraform tests with a simulated provider passed on Windows. The new traces, encryption, retention, table recovery and bucket events have not been applied in AWS.
+
 ## Local checks — 2026-12-26
 
 After fixing two findings, Checkov 3.2.495 reported 171 passed and 38 failed checks, all [documented](docs/SCAN-FINDINGS.md). The six Terraform mock plans passed on Windows, now with checks for the new key policy. These checks applied nothing to an AWS account.
