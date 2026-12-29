@@ -90,7 +90,7 @@ These checks deploy no resources. The CloudShell screenshot records a separate t
 
 ## Architecture
 
-![Tested ingestion · synthetic data. Amazon SQS → AWS Lambda → DynamoDB. API access · no credentials. Test client → API Gateway → HTTP 401.](../assets/architecture-en.svg)
+![Nine synthetic findings entered SQS and reached DynamoDB through Lambda. The live event source and authenticated read path need separate validation.](../assets/architecture-en.svg)
 
 **Where did the ingestion test start?** Alerts entered directly through SQS. The run verified DynamoDB writes and an empty dead-letter queue. Live sources and authenticated reads still need testing.
 

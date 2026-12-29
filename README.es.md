@@ -26,23 +26,11 @@ El 26 de diciembre de 2026 creé 82 recursos y los borré el mismo día. La API 
 
 ## Recorrido de una alerta
 
-```mermaid
-flowchart LR
-    F["9 alertas<br/>ficticias"] --> Q["SQS"]
-    Q --> L["Lambda"]
-    L --> D[("DynamoDB")]
-    Q --> X["Cola de<br/>errores: 0"]
-    API["API con JWT"] -.-> D
-    W["Panel en<br/>CloudFront"]
-    S["Security Hub y<br/>GuardDuty"] -.-> EB["EventBridge"]
-    EB -.-> Q
-    C["Inicio de<br/>sesión con<br/>Cognito"] -.-> W
-    W -.-> API
-    classDef pendiente stroke-dasharray: 5 5
-    class S,C pendiente
-```
+![Nueve alertas ficticias pasaron por SQS y Lambda hasta DynamoDB. Falta validar las fuentes reales y la lectura autenticada.](assets/architecture-es.svg)
 
-Las flechas continuas se comprobaron en AWS, con las alertas enviadas directamente a la cola. Las punteadas están en Terraform, pero ese recorrido no se probó de principio a fin.
+La prueba inyectó mensajes directamente en SQS. Los errores de entrega y de procesamiento tienen colas separadas.
+
+[Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/high-level.svg) · [Implementación](terraform/modules/automation/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 ## Pruébalo en tu computador
 

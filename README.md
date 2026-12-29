@@ -26,23 +26,11 @@ On December 26, 2026 I created 82 resources and deleted them the same day. The A
 
 ## Path of an alert
 
-```mermaid
-flowchart LR
-    F["9 fictitious<br/>alerts"] --> Q["SQS"]
-    Q --> L["Lambda"]
-    L --> D[("DynamoDB")]
-    Q --> X["Error queue: 0"]
-    API["API with JWT"] -.-> D
-    W["Dashboard on<br/>CloudFront"]
-    S["Security Hub<br/>and GuardDuty"] -.-> EB["EventBridge"]
-    EB -.-> Q
-    C["Cognito sign-<br/>in"] -.-> W
-    W -.-> API
-    classDef pending stroke-dasharray: 5 5
-    class S,C pending
-```
+![Nine synthetic findings entered SQS and reached DynamoDB through Lambda. The live event source and authenticated read path need separate validation.](assets/architecture-en.svg)
 
-Solid arrows were checked in AWS, with alerts sent straight to the queue. Dashed ones are in Terraform, but that path was not tested end to end.
+The test injected messages directly into SQS. Delivery failures and processing failures have separate queues.
+
+[Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/high-level.svg) · [Implementation](terraform/modules/automation/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 ## Run it on your computer
 
