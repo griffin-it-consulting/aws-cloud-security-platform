@@ -28,15 +28,15 @@ El 26 de diciembre de 2026 creé 82 recursos y los borré el mismo día. La API 
 
 ```mermaid
 flowchart LR
-    F[9 alertas ficticias] --> Q[SQS]
-    Q --> L[Lambda]
-    L --> D[(DynamoDB)]
-    Q --> X[Cola de errores: 0]
-    API[API con JWT] -.-> D
-    W[Panel en CloudFront]
-    S[Security Hub y GuardDuty] -.-> EB[EventBridge]
+    F["9 alertas<br/>ficticias"] --> Q["SQS"]
+    Q --> L["Lambda"]
+    L --> D[("DynamoDB")]
+    Q --> X["Cola de<br/>errores: 0"]
+    API["API con JWT"] -.-> D
+    W["Panel en<br/>CloudFront"]
+    S["Security Hub y<br/>GuardDuty"] -.-> EB["EventBridge"]
     EB -.-> Q
-    C[Inicio de sesión con Cognito] -.-> W
+    C["Inicio de<br/>sesión con<br/>Cognito"] -.-> W
     W -.-> API
     classDef pendiente stroke-dasharray: 5 5
     class S,C pendiente

@@ -28,15 +28,15 @@ On December 26, 2026 I created 82 resources and deleted them the same day. The A
 
 ```mermaid
 flowchart LR
-    F[9 fictitious alerts] --> Q[SQS]
-    Q --> L[Lambda]
-    L --> D[(DynamoDB)]
-    Q --> X[Error queue: 0]
-    API[API with JWT] -.-> D
-    W[Dashboard on CloudFront]
-    S[Security Hub and GuardDuty] -.-> EB[EventBridge]
+    F["9 fictitious<br/>alerts"] --> Q["SQS"]
+    Q --> L["Lambda"]
+    L --> D[("DynamoDB")]
+    Q --> X["Error queue: 0"]
+    API["API with JWT"] -.-> D
+    W["Dashboard on<br/>CloudFront"]
+    S["Security Hub<br/>and GuardDuty"] -.-> EB["EventBridge"]
     EB -.-> Q
-    C[Cognito sign-in] -.-> W
+    C["Cognito sign-<br/>in"] -.-> W
     W -.-> API
     classDef pending stroke-dasharray: 5 5
     class S,C pending
