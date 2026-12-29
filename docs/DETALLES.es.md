@@ -90,7 +90,7 @@ Estas comprobaciones no despliegan recursos. La captura de CloudShell correspond
 
 ## Arquitectura
 
-![Ingesta probada · datos ficticios. Amazon SQS → AWS Lambda → DynamoDB. Acceso a la API · sin credenciales. Cliente de prueba → API Gateway → HTTP 401.](../assets/architecture-es.svg)
+![Nueve alertas ficticias pasaron por SQS y Lambda hasta DynamoDB. Falta validar las fuentes reales y la lectura autenticada.](../assets/architecture-es.svg)
 
 **¿Dónde comenzó la prueba de ingesta?** Las alertas entraron directamente por SQS. El resultado cubre la escritura en DynamoDB y la cola de errores vacía. Falta probar la fuente real y la consulta autenticada.
 

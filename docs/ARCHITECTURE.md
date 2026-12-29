@@ -1,5 +1,7 @@
 # Architecture
 
+![Ingestion, delivery failures and authenticated reads](../architecture/diagrams/high-level.svg)
+
 ## Stack contracts
 
 | Stack | Owns | Required inputs |
