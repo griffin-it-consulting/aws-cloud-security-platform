@@ -16,7 +16,9 @@
 
 ## The AWS test
 
-[![CloudShell confirms nine stored alerts, an empty error queue and a protected API](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell confirms nine stored alerts, an empty error queue and a protected API](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+[4K enlargement](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [All screenshots (8)](docs/DETAILS.md#aws-4k)
 
 On December 26, 2026 I created 82 resources and deleted them the same day. The API rejected a request without credentials (401), and the dashboard bucket could not be opened directly (403).
 

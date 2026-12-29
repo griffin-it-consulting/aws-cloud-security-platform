@@ -10,7 +10,7 @@ DynamoDB recorded **9 of 9 test findings**. None reached the dead-letter queue.
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`4902e91`](https://github.com/griffin-it-consulting/aws-cloud-security-platform/commit/4902e91f7559e872cc348d8336ddd01b9850958c)
 
-<p><a href="../assets/aws-test/01-despliegue-y-pruebas.png">
+<p><a href="../assets/aws-test-4k/01-despliegue-y-pruebas.png">
   <picture>
     <source media="(max-width: 700px)" srcset="../assets/evidence-mobile-en.svg">
     <img src="../assets/evidence-en.svg" width="100%" alt="Test summary · DYNAMODB · 9 / 9 findings stored. Dead-letter queue 0 messages. API without credentials HTTP 401. Direct S3 access HTTP 403.">
@@ -19,24 +19,41 @@ DynamoDB recorded **9 of 9 test findings**. None reached the dead-letter queue.
 
 [Original screenshot · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform) · [Validation record](../VALIDATION.md#aws-test--2026-12-26)
 
+<a id="aws-4k"></a>
+
+### AWS screenshots in 4K
+
+Enlarged to 3840 pixels wide using Lanczos interpolation. The original proportions and full frame are preserved. No generative AI was used. For source verification, use the original PNG.
+
+| Screenshot | Original PNG | 4K enlargement |
+| --- | --- | --- |
+| Initial deployment errors | [1305 × 755](../assets/aws-test/00-fallos-encontrados.png) | [3840 × 2222](../assets/aws-test-4k/00-fallos-encontrados.png) |
+| Finding ingestion and access checks | [1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) | [3840 × 2222](../assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| Dashboard on CloudFront, before sign-in | [1305 × 755](../assets/aws-test/02-panel-en-cloudfront.png) | [3840 × 2222](../assets/aws-test-4k/02-panel-en-cloudfront.png) |
+| Lambda functions | [1305 × 755](../assets/aws-test/03-funciones-lambda.png) | [3840 × 2222](../assets/aws-test-4k/03-funciones-lambda.png) |
+| Amazon SQS queues | [1305 × 755](../assets/aws-test/04-colas-sqs.png) | [3840 × 2222](../assets/aws-test-4k/04-colas-sqs.png) |
+| Nine test findings in DynamoDB | [1305 × 755](../assets/aws-test/05-hallazgos-en-dynamodb.png) | [3840 × 2222](../assets/aws-test-4k/05-hallazgos-en-dynamodb.png) |
+| CloudTrail trail | [1305 × 755](../assets/aws-test/06-auditoria-cloudtrail.png) | [3840 × 2222](../assets/aws-test-4k/06-auditoria-cloudtrail.png) |
+| Resource cleanup and final checks | [1305 × 755](../assets/aws-test/07-eliminado-y-comprobado.png) | [3840 × 2222](../assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+
 <details>
 <summary><b>View all 8 original screenshots</b></summary>
 
 **01 · Finding ingestion and access checks**
 
-[![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](../assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell shows nine alerts submitted, nine DynamoDB records and zero messages in the dead-letter queue.](../assets/aws-test/01-despliegue-y-pruebas.png)](../assets/aws-test-4k/01-despliegue-y-pruebas.png)
 
 [PNG · 1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform)
 
 **02 · Nine test findings in DynamoDB**
 
-[![Nine test findings in DynamoDB](../assets/aws-test/05-hallazgos-en-dynamodb.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/05-hallazgos-en-dynamodb.png)
+[![Nine test findings in DynamoDB](../assets/aws-test/05-hallazgos-en-dynamodb.png)](../assets/aws-test-4k/05-hallazgos-en-dynamodb.png)
 
 [PNG · 1305 × 755](../assets/aws-test/05-hallazgos-en-dynamodb.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform/2)
 
 **03 · Amazon SQS queues**
 
-[![Amazon SQS queues](../assets/aws-test/04-colas-sqs.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-cloud-security-platform/main/assets/aws-test/04-colas-sqs.png)
+[![Amazon SQS queues](../assets/aws-test/04-colas-sqs.png)](../assets/aws-test-4k/04-colas-sqs.png)
 
 [PNG · 1305 × 755](../assets/aws-test/04-colas-sqs.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-cloud-security-platform/3)
 

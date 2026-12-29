@@ -16,7 +16,9 @@
 
 ## La prueba en AWS
 
-[![CloudShell confirma nueve alertas guardadas, la cola de errores vacía y la API protegida](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell confirma nueve alertas guardadas, la cola de errores vacía y la API protegida](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+[Ampliación 4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [Todas las capturas (8)](docs/DETALLES.es.md#aws-4k)
 
 El 26 de diciembre de 2026 creé 82 recursos y los borré el mismo día. La API rechazó una petición sin credenciales (401) y el bucket del panel no se pudo abrir directamente (403).
 
