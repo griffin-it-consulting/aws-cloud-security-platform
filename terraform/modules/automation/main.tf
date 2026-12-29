@@ -89,12 +89,14 @@ resource "aws_iam_role_policy" "processor" {
     { Effect = "Allow", Action = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"], Resource = aws_sqs_queue.processing.arn },
     { Effect = "Allow", Action = ["dynamodb:GetItem", "dynamodb:PutItem"], Resource = var.table_arn },
     { Effect = "Allow", Action = ["kms:Decrypt", "kms:GenerateDataKey"], Resource = var.kms_key_arn },
-    { Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"], Resource = "${aws_cloudwatch_log_group.processor.arn}:*" }
+    { Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"], Resource = "${aws_cloudwatch_log_group.processor.arn}:*" },
+    # X-Ray does not support resource-level permissions for these two actions.
+    { Effect = "Allow", Action = ["xray:PutTraceSegments", "xray:PutTelemetryRecords"], Resource = "*" }
   ] })
 }
 resource "aws_cloudwatch_log_group" "processor" {
   name              = "/aws/lambda/${var.name}-processor"
-  retention_in_days = 90
+  retention_in_days = var.log_retention_days
   kms_key_id        = var.kms_key_arn
   tags              = var.tags
 }
@@ -109,6 +111,8 @@ resource "aws_lambda_function" "processor" {
   timeout                        = 30
   memory_size                    = 512
   reserved_concurrent_executions = var.reserved_concurrency
+  kms_key_arn                    = var.kms_key_arn
+  tracing_config { mode = "Active" }
   environment {
     variables = { FINDINGS_TABLE = var.table_name, ALLOWED_ACCOUNTS = join(",", var.allowed_accounts), ALLOWED_REGIONS = var.region }
   }

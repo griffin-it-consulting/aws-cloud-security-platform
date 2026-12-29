@@ -25,6 +25,10 @@ run "event_bus_target" {
     condition     = aws_lambda_function.processor.reserved_concurrent_executions == 5
     error_message = "The processor must reserve concurrency by default."
   }
+  assert {
+    condition     = aws_lambda_function.processor.tracing_config[0].mode == "Active" && aws_lambda_function.processor.kms_key_arn == var.kms_key_arn && aws_cloudwatch_log_group.processor.retention_in_days == 365
+    error_message = "The processor must be traced, encrypted with the platform key and keep a year of logs."
+  }
 }
 run "small_account" {
   command = plan

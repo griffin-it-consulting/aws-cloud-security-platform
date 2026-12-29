@@ -32,7 +32,7 @@ variable "allowed_accounts" {
 
 variable "enable_pitr" {
   type    = bool
-  default = false
+  default = true
 }
 
 variable "reserved_concurrency" {
@@ -42,5 +42,15 @@ variable "reserved_concurrency" {
   validation {
     condition     = var.reserved_concurrency == -1 || var.reserved_concurrency >= 1
     error_message = "Use -1 to reserve none, or a value of 1 or more. Zero would stop the function."
+  }
+}
+
+variable "log_retention_days" {
+  type        = number
+  default     = 365
+  description = "Days to keep function and API logs."
+  validation {
+    condition     = contains([30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, 3653], var.log_retention_days)
+    error_message = "Use a period supported by CloudWatch Logs, from 30 days."
   }
 }

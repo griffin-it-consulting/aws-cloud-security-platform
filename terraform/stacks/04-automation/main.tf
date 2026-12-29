@@ -10,6 +10,7 @@ module "platform" {
   lambda_zip           = var.lambda_zip
   allowed_accounts     = var.allowed_accounts
   reserved_concurrency = var.reserved_concurrency
+  log_retention_days   = var.log_retention_days
   alert_topic_arn      = var.alert_topic_arn
 }
 output "event_bus_arn" { value = module.platform.event_bus_arn }

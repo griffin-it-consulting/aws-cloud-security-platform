@@ -33,4 +33,12 @@ run "alert_topic_policy" {
     condition     = aws_lambda_function.reader.reserved_concurrent_executions == -1
     error_message = "Accounts with a low concurrency limit must be able to reserve none."
   }
+  assert {
+    condition     = aws_lambda_function.reader.tracing_config[0].mode == "Active" && aws_lambda_function.reader.kms_key_arn == var.kms_key_arn
+    error_message = "The function must be traced and its variables encrypted with the platform key."
+  }
+  assert {
+    condition     = aws_dynamodb_table.findings.point_in_time_recovery[0].enabled && aws_cloudwatch_log_group.reader.retention_in_days == 365 && aws_cloudwatch_log_group.api.retention_in_days == 365
+    error_message = "Findings must be recoverable and logs kept for a year by default."
+  }
 }

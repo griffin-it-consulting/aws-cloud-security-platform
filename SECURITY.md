@@ -8,4 +8,4 @@ Threats addressed in code include cross-scope queries, stale updates, repeat eve
 
 Before production, independently review service ownership, event source provenance, account enrollment, API authorization, provider policies, retention, recovery and scanner findings. Test dead-letter replay with idempotency, Cognito MFA, browser PKCE, KMS integration and restoration in an isolated authorized account. Establish alarm subscriptions; a provisioned SNS topic alone does not notify a human.
 
-CloudFront default certificates, broad regional CSP endpoint patterns, optional DynamoDB PITR and the lack of WAF are explicit defaults requiring environment review. The product does not claim regulatory certification.
+CloudFront default certificates, broad regional CSP endpoint patterns, the lack of WAF are explicit defaults requiring environment review. The product does not claim regulatory certification.

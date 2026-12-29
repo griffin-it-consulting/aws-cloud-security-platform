@@ -41,6 +41,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "this" {
     abort_incomplete_multipart_upload { days_after_initiation = 7 }
   }
 }
+resource "aws_s3_bucket_notification" "this" {
+  bucket      = aws_s3_bucket.this.id
+  eventbridge = true
+}
 output "name" { value = aws_s3_bucket.this.id }
 output "arn" { value = aws_s3_bucket.this.arn }
 output "domain" { value = aws_s3_bucket.this.bucket_regional_domain_name }
