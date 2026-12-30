@@ -16,13 +16,32 @@
 
 ## The AWS test
 
-[![CloudShell confirms nine stored alerts, an empty error queue and a protected API](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+[![CloudShell confirms nine stored alerts, an empty error queue and a protected API](assets/evidence-1920/01-despliegue-y-pruebas.png)](assets/evidence-full-hd/01-despliegue-y-pruebas.png)
 
-[4K enlargement](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [All screenshots (8)](docs/DETAILS.md#aws-4k)
+[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-pruebas.png) · [No margins](assets/evidence-1920/01-despliegue-y-pruebas.png) · [Original](assets/aws-test/01-despliegue-y-pruebas.png) · [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+<details>
+<summary>View all 7 screenshots and resolutions</summary>
+
+The enlargements preserve the original content. The Full HD version adds margins to avoid cropping.
+
+| Screenshot | Full HD | No margins | Original | 4K |
+| --- | --- | --- | --- | --- |
+| 01 · Security alert ingestion | [Full HD](assets/evidence-full-hd/01-despliegue-y-pruebas.png) | [1920 × 1111](assets/evidence-1920/01-despliegue-y-pruebas.png) | [Original](assets/aws-test/01-despliegue-y-pruebas.png) | [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| 02 · Stored findings | [Full HD](assets/evidence-full-hd/05-hallazgos-en-dynamodb.png) | [1920 × 1111](assets/evidence-1920/05-hallazgos-en-dynamodb.png) | [Original](assets/aws-test/05-hallazgos-en-dynamodb.png) | [4K](assets/aws-test-4k/05-hallazgos-en-dynamodb.png) |
+| 03 · Amazon SQS queue status | [Full HD](assets/evidence-full-hd/04-colas-sqs.png) | [1920 × 1111](assets/evidence-1920/04-colas-sqs.png) | [Original](assets/aws-test/04-colas-sqs.png) | [4K](assets/aws-test-4k/04-colas-sqs.png) |
+| 04 · Initial deployment errors | [Full HD](assets/evidence-full-hd/00-fallos-encontrados.png) | [1920 × 1111](assets/evidence-1920/00-fallos-encontrados.png) | [Original](assets/aws-test/00-fallos-encontrados.png) | [4K](assets/aws-test-4k/00-fallos-encontrados.png) |
+| 05 · Processing and reads | [Full HD](assets/evidence-full-hd/03-funciones-lambda.png) | [1920 × 1111](assets/evidence-1920/03-funciones-lambda.png) | [Original](assets/aws-test/03-funciones-lambda.png) | [4K](assets/aws-test-4k/03-funciones-lambda.png) |
+| 06 · Account activity log | [Full HD](assets/evidence-full-hd/06-auditoria-cloudtrail.png) | [1920 × 1111](assets/evidence-1920/06-auditoria-cloudtrail.png) | [Original](assets/aws-test/06-auditoria-cloudtrail.png) | [4K](assets/aws-test-4k/06-auditoria-cloudtrail.png) |
+| 07 · Infrastructure cleanup | [Full HD](assets/evidence-full-hd/07-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/07-eliminado-y-comprobado.png) | [Original](assets/aws-test/07-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+
+[Test archive](docs/DETAILS.md#aws-4k)
+
+</details>
 
 On December 26, 2026 I created 82 resources and deleted them the same day. The API rejected a request without credentials (401), and the dashboard bucket could not be opened directly (403).
 
-**The first attempt failed.** AWS rejected the alert topic policy and an EventBridge rule. Both are fixed and have tests. [Screenshot of the failures](assets/aws-test/00-fallos-encontrados.png) · [Record](VALIDATION.md#aws-test--2026-12-26)
+**The first attempt failed.** AWS rejected the alert topic policy and an EventBridge rule. Both are fixed and have tests. [Screenshot of the failures](assets/evidence-1920/00-fallos-encontrados.png) · [Record](VALIDATION.md#aws-test--2026-12-26)
 
 <a id="architecture"></a>
 

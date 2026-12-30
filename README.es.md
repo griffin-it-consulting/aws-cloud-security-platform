@@ -16,13 +16,32 @@
 
 ## La prueba en AWS
 
-[![CloudShell confirma nueve alertas guardadas, la cola de errores vacía y la API protegida](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+[![CloudShell confirma nueve alertas guardadas, la cola de errores vacía y la API protegida](assets/evidence-1920/01-despliegue-y-pruebas.png)](assets/evidence-full-hd/01-despliegue-y-pruebas.png)
 
-[Ampliación 4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [Todas las capturas (8)](docs/DETALLES.es.md#aws-4k)
+[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-pruebas.png) · [Sin márgenes](assets/evidence-1920/01-despliegue-y-pruebas.png) · [Original](assets/aws-test/01-despliegue-y-pruebas.png) · [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+<details>
+<summary>Ver las 7 capturas y sus resoluciones</summary>
+
+Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
+
+| Captura | Full HD | Sin márgenes | Original | 4K |
+| --- | --- | --- | --- | --- |
+| 01 · Recepción de alertas de seguridad | [Full HD](assets/evidence-full-hd/01-despliegue-y-pruebas.png) | [1920 × 1111](assets/evidence-1920/01-despliegue-y-pruebas.png) | [Original](assets/aws-test/01-despliegue-y-pruebas.png) | [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| 02 · Registro de hallazgos | [Full HD](assets/evidence-full-hd/05-hallazgos-en-dynamodb.png) | [1920 × 1111](assets/evidence-1920/05-hallazgos-en-dynamodb.png) | [Original](assets/aws-test/05-hallazgos-en-dynamodb.png) | [4K](assets/aws-test-4k/05-hallazgos-en-dynamodb.png) |
+| 03 · Estado de las colas de Amazon SQS | [Full HD](assets/evidence-full-hd/04-colas-sqs.png) | [1920 × 1111](assets/evidence-1920/04-colas-sqs.png) | [Original](assets/aws-test/04-colas-sqs.png) | [4K](assets/aws-test-4k/04-colas-sqs.png) |
+| 04 · Errores del primer despliegue | [Full HD](assets/evidence-full-hd/00-fallos-encontrados.png) | [1920 × 1111](assets/evidence-1920/00-fallos-encontrados.png) | [Original](assets/aws-test/00-fallos-encontrados.png) | [4K](assets/aws-test-4k/00-fallos-encontrados.png) |
+| 05 · Procesamiento y lectura | [Full HD](assets/evidence-full-hd/03-funciones-lambda.png) | [1920 × 1111](assets/evidence-1920/03-funciones-lambda.png) | [Original](assets/aws-test/03-funciones-lambda.png) | [4K](assets/aws-test-4k/03-funciones-lambda.png) |
+| 06 · Registro de actividad de la cuenta | [Full HD](assets/evidence-full-hd/06-auditoria-cloudtrail.png) | [1920 × 1111](assets/evidence-1920/06-auditoria-cloudtrail.png) | [Original](assets/aws-test/06-auditoria-cloudtrail.png) | [4K](assets/aws-test-4k/06-auditoria-cloudtrail.png) |
+| 07 · Retiro de infraestructura | [Full HD](assets/evidence-full-hd/07-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/07-eliminado-y-comprobado.png) | [Original](assets/aws-test/07-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+
+[Archivo de pruebas](docs/DETALLES.es.md#aws-4k)
+
+</details>
 
 El 26 de diciembre de 2026 creé 82 recursos y los borré el mismo día. La API rechazó una petición sin credenciales (401) y el bucket del panel no se pudo abrir directamente (403).
 
-**El primer intento falló.** AWS rechazó la política del tema de avisos y una regla de EventBridge. Ambas están corregidas y tienen pruebas. [Captura de los fallos](assets/aws-test/00-fallos-encontrados.png) · [Registro](VALIDATION.md#aws-test--2026-12-26)
+**El primer intento falló.** AWS rechazó la política del tema de avisos y una regla de EventBridge. Ambas están corregidas y tienen pruebas. [Captura de los fallos](assets/evidence-1920/00-fallos-encontrados.png) · [Registro](VALIDATION.md#aws-test--2026-12-26)
 
 <a id="arquitectura"></a>
 
