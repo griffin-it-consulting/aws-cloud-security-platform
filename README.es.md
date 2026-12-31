@@ -16,24 +16,18 @@
 
 ## La prueba en AWS
 
-[![CloudShell confirma nueve alertas guardadas, la cola de errores vacía y la API protegida](assets/evidence-1920/01-despliegue-y-pruebas.png)](assets/evidence-full-hd/01-despliegue-y-pruebas.png)
-
-[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-pruebas.png) · [Sin márgenes](assets/evidence-1920/01-despliegue-y-pruebas.png) · [Original](assets/aws-test/01-despliegue-y-pruebas.png) · [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+[![CloudShell confirma nueve alertas guardadas, la cola de errores vacía y la API protegida](assets/aws-test-4k/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
 
 <details>
-<summary>Ver las 7 capturas y sus resoluciones</summary>
+<summary>Ver las 7 capturas · 4K</summary>
 
-Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
-
-| Captura | Full HD | Sin márgenes | Original | 4K |
-| --- | --- | --- | --- | --- |
-| 01 · Recepción de alertas de seguridad | [Full HD](assets/evidence-full-hd/01-despliegue-y-pruebas.png) | [1920 × 1111](assets/evidence-1920/01-despliegue-y-pruebas.png) | [Original](assets/aws-test/01-despliegue-y-pruebas.png) | [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) |
-| 02 · Registro de hallazgos | [Full HD](assets/evidence-full-hd/05-hallazgos-en-dynamodb.png) | [1920 × 1111](assets/evidence-1920/05-hallazgos-en-dynamodb.png) | [Original](assets/aws-test/05-hallazgos-en-dynamodb.png) | [4K](assets/aws-test-4k/05-hallazgos-en-dynamodb.png) |
-| 03 · Estado de las colas de Amazon SQS | [Full HD](assets/evidence-full-hd/04-colas-sqs.png) | [1920 × 1111](assets/evidence-1920/04-colas-sqs.png) | [Original](assets/aws-test/04-colas-sqs.png) | [4K](assets/aws-test-4k/04-colas-sqs.png) |
-| 04 · Errores del primer despliegue | [Full HD](assets/evidence-full-hd/00-fallos-encontrados.png) | [1920 × 1111](assets/evidence-1920/00-fallos-encontrados.png) | [Original](assets/aws-test/00-fallos-encontrados.png) | [4K](assets/aws-test-4k/00-fallos-encontrados.png) |
-| 05 · Procesamiento y lectura | [Full HD](assets/evidence-full-hd/03-funciones-lambda.png) | [1920 × 1111](assets/evidence-1920/03-funciones-lambda.png) | [Original](assets/aws-test/03-funciones-lambda.png) | [4K](assets/aws-test-4k/03-funciones-lambda.png) |
-| 06 · Registro de actividad de la cuenta | [Full HD](assets/evidence-full-hd/06-auditoria-cloudtrail.png) | [1920 × 1111](assets/evidence-1920/06-auditoria-cloudtrail.png) | [Original](assets/aws-test/06-auditoria-cloudtrail.png) | [4K](assets/aws-test-4k/06-auditoria-cloudtrail.png) |
-| 07 · Retiro de infraestructura | [Full HD](assets/evidence-full-hd/07-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/07-eliminado-y-comprobado.png) | [Original](assets/aws-test/07-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+1. [Recepción de alertas de seguridad](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+2. [Registro de hallazgos](assets/aws-test-4k/05-hallazgos-en-dynamodb.png)
+3. [Estado de las colas de Amazon SQS](assets/aws-test-4k/04-colas-sqs.png)
+4. [Errores del primer despliegue](assets/aws-test-4k/00-fallos-encontrados.png)
+5. [Procesamiento y lectura](assets/aws-test-4k/03-funciones-lambda.png)
+6. [Registro de actividad de la cuenta](assets/aws-test-4k/06-auditoria-cloudtrail.png)
+7. [Retiro de infraestructura](assets/aws-test-4k/07-eliminado-y-comprobado.png)
 
 [Archivo de pruebas](docs/DETALLES.es.md#aws-4k)
 
