@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Security alerts pipeline with SQS and Lambda. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.png" alt="Griffin IT Consulting™ · AWS SERIES 05 / 07 · Cloud Security Platform · Security alerts · SQS · Lambda · DynamoDB · Emanuel G. Michea" width="100%">
 
 # Security alerts pipeline with SQS, Lambda and DynamoDB
 
