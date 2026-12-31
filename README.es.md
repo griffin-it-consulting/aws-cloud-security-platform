@@ -1,4 +1,4 @@
-<img src="assets/banner.es.png" alt="Canal de alertas con SQS y Lambda. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.es.png" alt="Griffin IT Consulting™ · SERIE AWS 05 / 07 · Cloud Security Platform · Alertas de seguridad · SQS · Lambda · DynamoDB · Emanuel G. Michea" width="100%">
 
 # Canal de alertas de seguridad con SQS, Lambda y DynamoDB
 
