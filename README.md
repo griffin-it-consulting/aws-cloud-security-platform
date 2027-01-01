@@ -43,7 +43,9 @@ On December 26, 2026 I created 82 resources and deleted them the same day. The A
 
 ![Nine synthetic findings entered SQS and reached DynamoDB through Lambda. The live event source and authenticated read path need separate validation.](assets/architecture-en.svg)
 
-The test injected messages directly into SQS. Delivery failures and processing failures have separate queues.
+**Failure handling.** Separate queues capture EventBridge delivery failures and Lambda processing failures. The [Lambda handler](security_platform/lambda_handlers.py) reports failed records individually so one malformed finding does not force a retry of the entire batch.
+
+**Operational checks.** All nine synthetic findings reached DynamoDB after direct injection into SQS. The next test should trace a Security Hub finding through EventBridge, then verify the [backlog alarm](terraform/modules/automation/main.tf) when the oldest message in the processing queue exceeds five minutes.
 
 [Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/high-level.svg) · [Implementation](terraform/modules/automation/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 

@@ -43,7 +43,9 @@ El 26 de diciembre de 2026 creé 82 recursos y los borré el mismo día. La API 
 
 ![Nueve alertas ficticias pasaron por SQS y Lambda hasta DynamoDB. Falta validar las fuentes reales y la lectura autenticada.](assets/architecture-es.svg)
 
-La prueba inyectó mensajes directamente en SQS. Los errores de entrega y de procesamiento tienen colas separadas.
+**Gestión de fallos.** Dos colas separan los errores de entrega de EventBridge de los fallos de procesamiento de Lambda. La [función de Lambda](security_platform/lambda_handlers.py) identifica cada registro fallido para que una alerta mal formada no obligue a reintentar todo el lote.
+
+**Validación operativa.** Las nueve alertas sintéticas ingresaron directamente en SQS y llegaron a DynamoDB. Falta seguir una alerta de Security Hub a través de EventBridge y comprobar que la [alarma de la cola](terraform/modules/automation/main.tf) se active cuando el mensaje más antiguo lleve más de cinco minutos pendiente de procesamiento.
 
 [Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/high-level.svg) · [Implementación](terraform/modules/automation/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
